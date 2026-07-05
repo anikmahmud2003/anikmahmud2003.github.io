@@ -24,6 +24,11 @@ from data_layer import (
 
 app = Flask(__name__)
 app.secret_key = cfg.JWT_SECRET
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400
+
+# Trust X-Forwarded headers from reverse proxy (cPanel)
+from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 SITE_CONFIG = {
     "name": "Dr. Anik Mahmud",
@@ -706,4 +711,5 @@ def not_found(e):
 # ── Run ──
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    debug = os.getenv("FLASK_ENV") != "production"
+    app.run(host="0.0.0.0", port=port, debug=debug)
