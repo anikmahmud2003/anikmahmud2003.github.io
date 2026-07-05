@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold text-secondary mb-8" style="color: #1e293b;">Dashboard</h1>
+
+<div class="grid md:grid-cols-4 gap-6 mb-12">
+  {% for stat in stats %}
+  <a href="{{ stat.link }}" class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+    <div class="w-12 h-12 {{ stat.bg }} rounded-lg flex items-center justify-center mb-4">
+      <span class="text-xl font-bold {{ stat.color }}">{{ stat.total }}</span>
+    </div>
+    <h3 class="text-lg font-semibold text-secondary" style="color: #1e293b;">{{ stat.label }}</h3>
+    <p class="text-sm text-gray-500 mt-1">{{ stat.published }} published, {{ stat.total - stat.published }} drafts</p>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+  <h2 class="text-xl font-semibold text-secondary mb-4" style="color: #1e293b;">Quick Actions</h2>
+  <div class="grid sm:grid-cols-4 gap-4">
+    <a href="/admin/blog/new" class="text-center px-4 py-3 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors text-sm font-medium" style="color: #0f766e; background-color: rgba(15,118,110,0.1);">+ New Blog Post</a>
+    <a href="/admin/research/new" class="text-center px-4 py-3 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-sm font-medium">+ New Research</a>
+    <a href="/admin/experience/new" class="text-center px-4 py-3 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors text-sm font-medium">+ New Experience</a>
+    <a href="/admin/apps/new" class="text-center px-4 py-3 bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100 transition-colors text-sm font-medium">+ New App</a>
+  </div>
+</div>
+{% endblock %}

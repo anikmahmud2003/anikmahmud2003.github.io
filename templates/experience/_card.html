@@ -1,0 +1,18 @@
+<article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      {% set type_colors = {'clinical': 'bg-green-50 text-green-600', 'academic': 'bg-purple-50 text-purple-600', 'personal': 'bg-orange-50 text-orange-600', 'other': 'bg-gray-50 text-gray-600'} %}
+      {% set type_labels = {'clinical': 'Clinical', 'academic': 'Academic', 'personal': 'Personal', 'other': 'Other'} %}
+      <span class="text-xs font-medium px-2.5 py-1 rounded-full {{ type_colors.get(exp.type, type_colors.other) }}">{{ type_labels.get(exp.type, exp.type) }}</span>
+      <span class="text-xs text-gray-400">{{ format_date(exp.date) }}</span>
+    </div>
+    <a href="/experience/{{ exp.slug }}">
+      <h3 class="text-lg font-semibold text-secondary mb-2 hover:text-primary transition-colors line-clamp-2" style="color: #1e293b;">{{ exp.title }}</h3>
+    </a>
+    {% if exp.location %}
+    <p class="text-xs text-gray-500 mb-2"><span class="font-medium">Location:</span> {{ exp.location }}</p>
+    {% endif %}
+    <p class="text-sm text-gray-600 mb-4 line-clamp-3">{{ exp.summary }}</p>
+    <a href="/experience/{{ exp.slug }}" class="text-sm font-medium text-primary hover:text-primary-dark transition-colors" style="color: #0f766e;">Read Full Story &rarr;</a>
+  </div>
+</article>
