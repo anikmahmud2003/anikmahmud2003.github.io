@@ -4,18 +4,28 @@
 
 - cPanel access with **Setup Python App** feature
 - Domain `anik-mahmud.online` pointed to your hosting
-- SSH access or cPanel Terminal
+
+---
+
+## How It Works
+
+The app uses **SQLite** for storage (no external database needed).
+
+- Database file: `data/database.db` (auto-created on first run)
+- Data is migrated from the old JSON files on first deploy
 
 ---
 
 ## Step 1: Upload Files
 
-Upload the entire `anik-mahmud-flask` folder to your cPanel host.  
-You can use:
+**Via Git (recommended):**
+```bash
+cd /home/anikmahm
+git clone https://github.com/anikmahmud2003/anik-mahmud.git anik
+cd anik
+```
 
-- **cPanel File Manager** → Upload → Extract
-- **FTP/SFTP** (FileZilla, etc.)
-- **Git** → SSH in and `git clone` (the repo is at `https://github.com/anikmahmud2003/anik-mahmud`)
+**Or via File Manager:** Upload and extract the zip file to `/home/anikmahm/anik/`
 
 ---
 
@@ -27,12 +37,12 @@ You can use:
 
    | Field | Value |
    |-------|-------|
-   | **Python version** | 3.12 (or 3.11 / 3.10) |
-   | **Application root** | `/home/username/anik-mahmud-flask` |
+   | **Python version** | 3.12 |
+   | **Application root** | `/home/anikmahm/anik` |
    | **Application URL** | `https://anik-mahmud.online` |
    | **Application startup file** | `passenger_wsgi.py` |
    | **Application entry point** | `application` |
-   | **Environment variables** | See below |
+   | **Requirements file** | `requirements.txt` |
 
 4. Add these **Environment Variables**:
 
@@ -42,61 +52,58 @@ You can use:
    | `JWT_SECRET` | `your-long-random-secret-here` |
    | `FLASK_ENV` | `production` |
 
-5. Click **Create** — cPanel will run `pip install -r requirements.txt` automatically.
+5. Click **Create** — cPanel will install dependencies automatically.
 
 ---
 
-## Step 3: Verify
+## Step 3: Migrate Data
 
-1. Visit `https://anik-mahmud.online` — home page should load
-2. Visit `https://anik-mahmud.online/admin/login` — login page
-3. Login with: `anikmahmud2003@gmail.com` / `Anik@mahmud1234`
+After the app is created, in **Setup Python App**, go to your app's **Actions** → **Run command** and run:
+
+```
+python3 migrate_to_sqlite.py
+```
+
+This imports your existing JSON data into SQLite.
+
+Then **Restart** the app.
+
+---
+
+## Step 4: Set Permissions
+
+In **File Manager**, set:
+
+```
+chmod 755 /home/anikmahm/anik
+chmod 755 /home/anikmahm/anik/data
+chmod 644 /home/anikmahm/anik/data/database.db
+```
+
+---
+
+## Step 5: Verify
+
+- Visit `https://anik-mahmud.online` — home page should load
+- Visit `https://anik-mahmud.online/admin/login` — login page
+- Login with: `anikmahmud2003@gmail.com` / `Anik@mahmud1234`
 
 ---
 
 ## Troubleshooting
 
 ### 500 Internal Server Error
-Check the Python app error log:
-```
-/home/username/anik-mahmud-flask/logs/error.log
-```
-Or from cPanel: **Setup Python App** → **View Error Log**
+Check the error log in **Setup Python App** → **Actions** → **View Error Log**
+Or SSH: `cat /home/anikmahm/anik/logs/error.log`
 
-### Static files not loading (images)
-The `passenger_wsgi.py` will serve static files from `static/` folder automatically.  
-If issues persist, add this to a `.htaccess` in the app root:
-
+### Database errors
+If `data/database.db` gets corrupted, delete it and re-run:
 ```
-RewriteEngine On
-RewriteCond %{REQUEST_URI} ^/static/
-RewriteRule ^static/(.*)$ /static/$1 [L]
+python3 migrate_to_sqlite.py
 ```
 
-### "App not yet accessible" message
-Wait 2-3 minutes after creation, or restart the app from **Setup Python App** → **Restart**
+### "App not yet accessible"
+Wait 2-3 minutes after creation, then restart from **Setup Python App**.
 
-### Permission denied
-```bash
-chmod -R 755 /home/username/anik-mahmud-flask
-chmod 644 /home/username/anik-mahmud-flask/data/*.json
-```
-
----
-
-## Manual Setup (via SSH)
-
-If you prefer SSH:
-
-```bash
-cd /home/username
-git clone https://github.com/anikmahmud2003/anik-mahmud.git
-cd anik-mahmud
-
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Set env vars in cPanel UI (Step 2 above)
-# Then restart from cPanel
-```
+### Static files not loading
+The `passenger_wsgi.py` serves static files automatically from the `static/` folder.

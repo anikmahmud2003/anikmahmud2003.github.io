@@ -3,26 +3,25 @@ import os
 import re
 from datetime import datetime
 
+from database import get_conn, init_db
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 
-def _load_json(filename):
-    path = os.path.join(DATA_DIR, filename)
-    if not os.path.exists(path):
-        return []
-    with open(path) as f:
-        return json.load(f)
+def _init():
+    if not os.path.exists(DATA_DIR):
+        os.makedirs(DATA_DIR)
+    init_db()
 
 
-def _save_json(filename, data):
-    path = os.path.join(DATA_DIR, filename)
-    with open(path, "w") as f:
-        json.dump(data, f, indent=2)
+def _camel_to_snake(name):
+    s1 = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
 
 
 def _map_row(row):
     result = {}
-    for key, value in row.items():
+    for key, value in dict(row).items():
         camel_key = re.sub(r"_([a-z])", lambda m: m.group(1).upper(), key)
         if camel_key == "tags" and isinstance(value, str):
             result[camel_key] = json.loads(value)
@@ -35,6 +34,116 @@ def _map_row(row):
 
 def _rows_to_list(rows):
     return [_map_row(r) for r in rows]
+
+
+def _insert(table, data, exclude_keys=None):
+    exclude = set(exclude_keys or [])
+    snaked = {}
+    for key, value in data.items():
+        if key in exclude:
+            continue
+        db_key = _camel_to_snake(key)
+        if key == "tags":
+            snaked[db_key] = json.dumps(value or [])
+        elif key == "published":
+            snaked[db_key] = 1 if value else 0
+        else:
+            snaked[db_key] = value
+    if "id" not in snaked and "id" not in exclude:
+        snaked["id"] = generate_id()
+
+    columns = ", ".join(snaked.keys())
+    placeholders = ", ".join("?" for _ in snaked)
+    conn = get_conn()
+    conn.execute(
+        f"INSERT OR REPLACE INTO {table} ({columns}) VALUES ({placeholders})",
+        tuple(snaked.values()),
+    )
+    conn.commit()
+    conn.close()
+
+
+def _update(table, row_id, data):
+    if not data:
+        return None
+    conn = get_conn()
+    existing = conn.execute(
+        f"SELECT * FROM {table} WHERE id = ?", (row_id,)
+    ).fetchone()
+    if not existing:
+        conn.close()
+        return None
+
+    sets = []
+    values = []
+    for key, value in data.items():
+        if key == "id":
+            continue
+        db_key = _camel_to_snake(key)
+        if key == "tags":
+            sets.append(f"{db_key} = ?")
+            values.append(json.dumps(value or []))
+        elif key == "published":
+            sets.append(f"{db_key} = ?")
+            values.append(1 if value else 0)
+        elif key == "updatedAt":
+            sets.append("updated_at = ?")
+            values.append(value)
+        else:
+            if db_key.startswith("_"):
+                db_key = db_key[1:]
+            sets.append(f"{db_key} = ?")
+            values.append(value)
+
+    sets.append("updated_at = ?")
+    values.append(datetime.now().isoformat())
+    values.append(row_id)
+
+    conn.execute(
+        f"UPDATE {table} SET {', '.join(sets)} WHERE id = ?", tuple(values)
+    )
+    conn.commit()
+
+    row = conn.execute(
+        f"SELECT * FROM {table} WHERE id = ?", (row_id,)
+    ).fetchone()
+    conn.close()
+    return _map_row(row) if row else None
+
+
+def _delete(table, row_id):
+    conn = get_conn()
+    conn.execute(f"DELETE FROM {table} WHERE id = ?", (row_id,))
+    conn.commit()
+    conn.close()
+    return True
+
+
+def _get_all(table, order="created_at DESC"):
+    conn = get_conn()
+    rows = conn.execute(
+        f"SELECT * FROM {table} ORDER BY {order}"
+    ).fetchall()
+    conn.close()
+    return _rows_to_list(rows)
+
+
+def _get_by_slug(table, slug):
+    conn = get_conn()
+    row = conn.execute(
+        f"SELECT * FROM {table} WHERE slug = ?", (slug,)
+    ).fetchone()
+    conn.close()
+    return _map_row(row) if row else None
+
+
+def _get_by_id(table, row_id):
+    conn = get_conn()
+    row = conn.execute(
+        f"SELECT * FROM {table} WHERE id = ?", (row_id,)
+    ).fetchone()
+    conn.close()
+    return _map_row(row) if row else None
 
 
 def format_date(date_string):
@@ -62,26 +171,20 @@ def generate_id():
 
 
 # -- Blog --
+
 def get_blogs():
-    return _rows_to_list(_load_json("blog.json"))
+    return _get_all("blogs")
 
 
 def get_blog_by_slug(slug):
-    for b in get_blogs():
-        if b["slug"] == slug:
-            return b
-    return None
+    return _get_by_slug("blogs", slug)
 
 
 def get_blog_by_id(blog_id):
-    for b in get_blogs():
-        if b["id"] == blog_id:
-            return b
-    return None
+    return _get_by_id("blogs", blog_id)
 
 
 def create_blog(data):
-    blogs = _load_json("blog.json")
     blog = {
         "id": data.get("id", generate_id()),
         "title": data["title"],
@@ -89,68 +192,39 @@ def create_blog(data):
         "excerpt": data.get("excerpt", ""),
         "content": data.get("content", ""),
         "category": data.get("category", "General"),
-        "tags": json.dumps(data.get("tags", [])),
+        "tags": data.get("tags", []),
         "coverImage": data.get("coverImage", ""),
-        "published": 1 if data.get("published") else 0,
+        "published": data.get("published", False),
         "createdAt": data.get("createdAt", datetime.now().isoformat()),
         "updatedAt": data.get("updatedAt", datetime.now().isoformat()),
     }
-    blogs.insert(0, blog)
-    _save_json("blog.json", blogs)
-    return _map_row(blog)
+    _insert("blogs", blog)
+    return blog
 
 
 def update_blog(blog_id, data):
-    blogs = _load_json("blog.json")
-    for i, b in enumerate(blogs):
-        if b["id"] == blog_id:
-            for key, value in data.items():
-                if key == "id":
-                    continue
-                db_key = re.sub(r"([A-Z])", lambda m: "_" + m.group(1).lower(), key)
-                if key == "tags":
-                    blogs[i][db_key] = json.dumps(value or [])
-                elif key == "published":
-                    blogs[i][db_key] = 1 if value else 0
-                elif key == "updatedAt":
-                    blogs[i]["updated_at"] = value
-                else:
-                    if db_key.startswith("_"):
-                        db_key = db_key[1:]
-                    blogs[i][db_key] = value
-            _save_json("blog.json", blogs)
-            return _map_row(blogs[i])
-    return None
+    return _update("blogs", blog_id, data)
 
 
 def delete_blog(blog_id):
-    blogs = _load_json("blog.json")
-    blogs = [b for b in blogs if b["id"] != blog_id]
-    _save_json("blog.json", blogs)
-    return True
+    return _delete("blogs", blog_id)
 
 
 # -- Research --
+
 def get_research():
-    return _rows_to_list(_load_json("research.json"))
+    return _get_all("research")
 
 
 def get_research_by_slug(slug):
-    for r in get_research():
-        if r["slug"] == slug:
-            return r
-    return None
+    return _get_by_slug("research", slug)
 
 
 def get_research_by_id(rid):
-    for r in get_research():
-        if r["id"] == rid:
-            return r
-    return None
+    return _get_by_id("research", rid)
 
 
 def create_research(data):
-    items = _load_json("research.json")
     article = {
         "id": data.get("id", generate_id()),
         "title": data["title"],
@@ -162,62 +236,37 @@ def create_research(data):
         "publishedDate": data.get("publishedDate", ""),
         "doi": data.get("doi", ""),
         "coverImage": data.get("coverImage", ""),
-        "published": 1 if data.get("published") else 0,
+        "published": data.get("published", False),
         "createdAt": data.get("createdAt", datetime.now().isoformat()),
         "updatedAt": data.get("updatedAt", datetime.now().isoformat()),
     }
-    items.insert(0, article)
-    _save_json("research.json", items)
-    return _map_row(article)
+    _insert("research", article)
+    return article
 
 
 def update_research(rid, data):
-    items = _load_json("research.json")
-    for i, r in enumerate(items):
-        if r["id"] == rid:
-            for key, value in data.items():
-                if key == "id":
-                    continue
-                db_key = re.sub(r"([A-Z])", lambda m: "_" + m.group(1).lower(), key)
-                if key == "published":
-                    items[i][db_key] = 1 if value else 0
-                else:
-                    if db_key.startswith("_"):
-                        db_key = db_key[1:]
-                    items[i][db_key] = value
-            _save_json("research.json", items)
-            return _map_row(items[i])
-    return None
+    return _update("research", rid, data)
 
 
 def delete_research(rid):
-    items = _load_json("research.json")
-    items = [r for r in items if r["id"] != rid]
-    _save_json("research.json", items)
-    return True
+    return _delete("research", rid)
 
 
 # -- Experience --
+
 def get_experiences():
-    return _rows_to_list(_load_json("experience.json"))
+    return _get_all("experiences")
 
 
 def get_experience_by_slug(slug):
-    for e in get_experiences():
-        if e["slug"] == slug:
-            return e
-    return None
+    return _get_by_slug("experiences", slug)
 
 
 def get_experience_by_id(eid):
-    for e in get_experiences():
-        if e["id"] == eid:
-            return e
-    return None
+    return _get_by_id("experiences", eid)
 
 
 def create_experience(data):
-    items = _load_json("experience.json")
     exp = {
         "id": data.get("id", generate_id()),
         "title": data["title"],
@@ -228,63 +277,38 @@ def create_experience(data):
         "date": data.get("date", ""),
         "location": data.get("location", ""),
         "coverImage": data.get("coverImage", ""),
-        "published": 1 if data.get("published") else 0,
+        "published": data.get("published", False),
         "createdAt": data.get("createdAt", datetime.now().isoformat()),
         "updatedAt": data.get("updatedAt", datetime.now().isoformat()),
     }
-    items.insert(0, exp)
-    _save_json("experience.json", items)
-    return _map_row(exp)
+    _insert("experiences", exp)
+    return exp
 
 
 def update_experience(eid, data):
-    items = _load_json("experience.json")
-    for i, e in enumerate(items):
-        if e["id"] == eid:
-            for key, value in data.items():
-                if key == "id":
-                    continue
-                db_key = re.sub(r"([A-Z])", lambda m: "_" + m.group(1).lower(), key)
-                if key == "published":
-                    items[i][db_key] = 1 if value else 0
-                else:
-                    if db_key.startswith("_"):
-                        db_key = db_key[1:]
-                    items[i][db_key] = value
-            _save_json("experience.json", items)
-            return _map_row(items[i])
-    return None
+    return _update("experiences", eid, data)
 
 
 def delete_experience(eid):
-    items = _load_json("experience.json")
-    items = [e for e in items if e["id"] != eid]
-    _save_json("experience.json", items)
-    return True
+    return _delete("experiences", eid)
 
 
 # -- Apps --
+
 def get_apps():
-    return _rows_to_list(_load_json("apps.json"))
+    return _get_all("apps")
 
 
 def get_app_by_slug(slug):
-    for a in get_apps():
-        if a["slug"] == slug:
-            return a
-    return None
+    return _get_by_slug("apps", slug)
 
 
 def get_app_by_id(aid):
-    for a in get_apps():
-        if a["id"] == aid:
-            return a
-    return None
+    return _get_by_id("apps", aid)
 
 
 def create_app(data):
-    items = _load_json("apps.json")
-    app = {
+    app_item = {
         "id": data.get("id", generate_id()),
         "title": data["title"],
         "slug": data["slug"],
@@ -295,48 +319,38 @@ def create_app(data):
         "appUrl": data.get("appUrl", ""),
         "githubUrl": data.get("githubUrl", ""),
         "coverImage": data.get("coverImage", ""),
-        "published": 1 if data.get("published") else 0,
+        "published": data.get("published", False),
         "createdAt": data.get("createdAt", datetime.now().isoformat()),
         "updatedAt": data.get("updatedAt", datetime.now().isoformat()),
     }
-    items.insert(0, app)
-    _save_json("apps.json", items)
-    return _map_row(app)
+    _insert("apps", app_item)
+    return app_item
 
 
 def update_app(aid, data):
-    items = _load_json("apps.json")
-    for i, a in enumerate(items):
-        if a["id"] == aid:
-            for key, value in data.items():
-                if key == "id":
-                    continue
-                db_key = re.sub(r"([A-Z])", lambda m: "_" + m.group(1).lower(), key)
-                if key == "published":
-                    items[i][db_key] = 1 if value else 0
-                else:
-                    if db_key.startswith("_"):
-                        db_key = db_key[1:]
-                    items[i][db_key] = value
-            _save_json("apps.json", items)
-            return _map_row(items[i])
-    return None
+    return _update("apps", aid, data)
 
 
 def delete_app(aid):
-    items = _load_json("apps.json")
-    items = [a for a in items if a["id"] != aid]
-    _save_json("apps.json", items)
-    return True
+    return _delete("apps", aid)
 
 
 # -- Users --
+
 def get_users():
-    return _load_json("users.json")
+    conn = get_conn()
+    rows = conn.execute("SELECT * FROM users").fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
 
 
 def get_user_by_email(email):
-    for u in get_users():
-        if u["email"] == email:
-            return u
-    return None
+    conn = get_conn()
+    row = conn.execute(
+        "SELECT * FROM users WHERE email = ?", (email,)
+    ).fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+_init()
