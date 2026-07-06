@@ -701,6 +701,48 @@ def api_apps_delete(id):
     return jsonify({"success": True})
 
 
+# ── Admin Delete Routes (POST forms) ──
+
+@app.route("/admin/blog/<id>/delete", methods=["POST"])
+@login_required
+def admin_blog_delete(id):
+    existing = get_blog_by_id(id)
+    if not existing:
+        abort(404)
+    delete_blog(id)
+    return redirect(url_for("admin_blog_list"))
+
+
+@app.route("/admin/research/<id>/delete", methods=["POST"])
+@login_required
+def admin_research_delete(id):
+    existing = get_research_by_id(id)
+    if not existing:
+        abort(404)
+    delete_research(id)
+    return redirect(url_for("admin_research_list"))
+
+
+@app.route("/admin/experience/<id>/delete", methods=["POST"])
+@login_required
+def admin_experience_delete(id):
+    existing = get_experience_by_id(id)
+    if not existing:
+        abort(404)
+    delete_experience(id)
+    return redirect(url_for("admin_experience_list"))
+
+
+@app.route("/admin/apps/<id>/delete", methods=["POST"])
+@login_required
+def admin_apps_delete(id):
+    existing = get_app_by_id(id)
+    if not existing:
+        abort(404)
+    delete_app(id)
+    return redirect(url_for("admin_apps_list"))
+
+
 # ── Error Handlers ──
 
 @app.errorhandler(404)

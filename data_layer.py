@@ -8,10 +8,56 @@ from database import get_conn, init_db
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 
+def _auto_migrate():
+    conn = get_conn()
+    cursor = conn.cursor()
+
+    json_files = {
+        "blogs": "blog.json",
+        "research": "research.json",
+        "experiences": "experience.json",
+        "apps": "apps.json",
+        "users": "users.json",
+    }
+
+    for table, filename in json_files.items():
+        path = os.path.join(DATA_DIR, filename)
+        if not os.path.exists(path):
+            continue
+        count = cursor.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        if count > 0:
+            continue
+        with open(path) as f:
+            rows = json.load(f)
+        for row in rows:
+            snaked = {}
+            for key, value in row.items():
+                db_key = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", key)
+                db_key = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", db_key).lower()
+                if db_key == "tags" and isinstance(value, list):
+                    snaked[db_key] = json.dumps(value)
+                elif db_key == "published" and isinstance(value, bool):
+                    snaked[db_key] = 1 if value else 0
+                else:
+                    snaked[db_key] = value
+            cols = ", ".join(snaked.keys())
+            vals = ", ".join("?" for _ in snaked)
+            try:
+                cursor.execute(
+                    f"INSERT OR IGNORE INTO {table} ({cols}) VALUES ({vals})",
+                    tuple(snaked.values()),
+                )
+            except Exception:
+                pass
+        conn.commit()
+    conn.close()
+
+
 def _init():
     if not os.path.exists(DATA_DIR):
         os.makedirs(DATA_DIR)
     init_db()
+    _auto_migrate()
 
 
 def _camel_to_snake(name):

@@ -36,8 +36,7 @@
           <td class="px-6 py-4 text-sm text-gray-500">{{ format_date(article.publishedDate) }}</td>
           <td class="px-6 py-4 text-right space-x-3">
             <a href="/admin/research/{{ article.id }}/edit" class="text-sm text-primary hover:underline" style="color: #0f766e;">Edit</a>
-            <form method="POST" action="/api/research/{{ article.id }}" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this item?')">
-              <input type="hidden" name="_method" value="DELETE" />
+            <form method="POST" action="/admin/research/{{ article.id }}/delete" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this item?')">
               <button type="submit" class="text-sm text-red-500 hover:underline">Delete</button>
             </form>
           </td>
