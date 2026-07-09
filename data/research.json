@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sample-research-1",
+    "title": "Understanding Common Tropical Diseases in Bangladesh",
+    "slug": "understanding-common-tropical-diseases-bangladesh",
+    "abstract": "A comprehensive overview of prevalent tropical diseases in Bangladesh, their epidemiology, clinical presentation, and management approaches relevant to medical students and practitioners.",
+    "content": "<h2>Abstract</h2><p>Tropical diseases remain a significant health burden in Bangladesh. This article provides an overview of common tropical diseases encountered in clinical practice, with focus on epidemiology, diagnosis, and treatment.</p><h2>Introduction</h2><p>Bangladesh, being a tropical country, faces numerous challenges from vector-borne and water-borne diseases. Understanding these conditions is crucial for medical practitioners in the region.</p><h2>Common Tropical Diseases</h2><h3>Dengue Fever</h3><p>Dengue has become a major public health concern in Bangladesh, with outbreaks occurring annually. Early recognition and appropriate management are key to reducing mortality.</p><h3>Malaria</h3><p>Though declining, malaria remains endemic in certain regions of Bangladesh, particularly in the Chittagong Hill Tracts.</p><h3>Typhoid Fever</h3><p>Multidrug-resistant typhoid is an emerging challenge requiring careful antibiotic stewardship.</p><h2>Conclusion</h2><p>Medical students must be well-versed in tropical disease management as these conditions form a significant part of clinical practice in Bangladesh.</p>",
+    "journal": "Personal Research Notes",
+    "authors": "Anik Mahmud",
+    "publishedDate": "2024-02-01",
+    "doi": "",
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2024-02-01T00:00:00.000Z",
+    "updatedAt": "2024-02-01T00:00:00.000Z"
+  }
+]

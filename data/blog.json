@@ -1,0 +1,19 @@
+[
+  {
+    "id": "welcome",
+    "title": "Welcome to My Medical Journey",
+    "slug": "welcome-to-my-medical-journey",
+    "excerpt": "Starting my journey as a medical student at Shaheed Ziaur Rahman Medical College, Bogura. Here's what you can expect from this blog.",
+    "content": "<h2>Hello and Welcome!</h2><p>I am Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. This is my personal space where I share my medical journey, knowledge, and experiences.</p><p>Through this blog, I aim to document my path to becoming a doctor, share study resources, discuss medical cases, and connect with fellow medical students and professionals.</p><h3>What to Expect</h3><ul><li>Medical study guides and tips</li><li>Clinical experiences and case discussions</li><li>Research updates and findings</li><li>Medical technology and innovations</li><li>Personal growth and motivation</li></ul><p>Stay tuned for regular updates. Feel free to connect with me through the contact page!</p>",
+    "category": "Personal",
+    "tags": [
+      "welcome",
+      "medical student",
+      "introduction"
+    ],
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2024-01-15T00:00:00.000Z",
+    "updatedAt": "2024-01-15T00:00:00.000Z"
+  }
+]

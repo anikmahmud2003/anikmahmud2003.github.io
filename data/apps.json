@@ -1,0 +1,17 @@
+[
+  {
+    "id": "med-track",
+    "title": "MedTrack - Patient Management System",
+    "slug": "medtrack-patient-management",
+    "description": "A web application for tracking patient records, appointments, and medical history built with Django.",
+    "content": "<h2>MedTrack Overview</h2><p>MedTrack is a patient management system I developed to help clinics manage patient records efficiently. Features include patient registration, appointment scheduling, and medical history tracking.</p><h3>Key Features</h3><ul><li>Patient registration and profile management</li><li>Appointment scheduling with reminders</li><li>Medical history and prescription tracking</li><li>Search and filter functionality</li></ul><h3>Tech Stack</h3><p>Django, PostgreSQL, Bootstrap 5, jQuery</p>",
+    "platform": "Web",
+    "techStack": "Django, PostgreSQL, Bootstrap 5",
+    "appUrl": "",
+    "githubUrl": "https://github.com/anikmahmud2003/medtrack",
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2024-05-01T00:00:00.000Z",
+    "updatedAt": "2024-05-01T00:00:00.000Z"
+  }
+]
