@@ -1,0 +1,16 @@
+<article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">Research</span>
+      <span class="text-xs text-gray-400">{{ format_date(article.publishedDate) }}</span>
+    </div>
+    <a href="/research/{{ article.slug }}">
+      <h3 class="text-lg font-semibold text-secondary mb-2 hover:text-primary transition-colors line-clamp-2" style="color: #1e293b;">{{ article.title }}</h3>
+    </a>
+    {% if article.journal %}
+    <p class="text-xs text-gray-500 mb-2"><span class="font-medium">Journal:</span> {{ article.journal }}</p>
+    {% endif %}
+    <p class="text-sm text-gray-600 mb-4 line-clamp-3">{{ article.abstract }}</p>
+    <a href="/research/{{ article.slug }}" class="text-sm font-medium text-primary hover:text-primary-dark transition-colors" style="color: #0f766e;">Read Full Article &rarr;</a>
+  </div>
+</article>

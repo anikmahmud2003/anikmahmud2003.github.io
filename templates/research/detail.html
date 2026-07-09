@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ article.abstract }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.abstract }}{% endblock %}
+{% block extra_head %}
+<meta property="article:published_time" content="{{ article.publishedDate }}" />
+<meta property="article:author" content="{{ site.author }}" />
+{% endblock %}
+{% block content %}
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <a href="/research" class="inline-flex items-center text-sm text-gray-500 hover:text-primary mb-8" style="color: #0f766e;">&larr; Back to Research</a>
+  <header class="mb-8">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Research Article</span>
+      <span class="text-sm text-gray-400">{{ format_date(article.publishedDate) }}</span>
+    </div>
+    <h1 class="text-3xl md:text-4xl font-bold text-secondary leading-tight" style="color: #1e293b;">{{ article.title }}</h1>
+    {% if article.authors %}
+    <p class="text-sm text-gray-500 mt-3"><span class="font-medium">Authors:</span> {{ article.authors }}</p>
+    {% endif %}
+    {% if article.journal %}
+    <p class="text-sm text-gray-500 mt-1"><span class="font-medium">Journal:</span> {{ article.journal }}</p>
+    {% endif %}
+    {% if article.doi %}
+    <p class="text-sm text-gray-500 mt-1"><span class="font-medium">DOI:</span> {{ article.doi }}</p>
+    {% endif %}
+  </header>
+  <div class="bg-gray-50 border-l-4 border-primary p-4 mb-8 rounded-r-lg" style="border-color: #0f766e;">
+    <p class="text-sm font-medium text-secondary mb-1" style="color: #1e293b;">Abstract</p>
+    <p class="text-sm text-gray-700 italic">{{ article.abstract }}</p>
+  </div>
+  <div class="prose max-w-none">{{ article.content|safe }}</div>
+  <div class="border-t border-gray-200 mt-12 pt-8">
+    <a href="/research" class="text-primary hover:text-primary-dark font-medium" style="color: #0f766e;">&larr; Back to all research</a>
+  </div>
+</article>
+{% endblock %}

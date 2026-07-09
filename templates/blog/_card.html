@@ -1,0 +1,18 @@
+<article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-xs font-medium text-primary bg-primary/10 px-2.5 py-1 rounded-full" style="color: #0f766e; background-color: rgba(15,118,110,0.1);">{{ blog.category }}</span>
+      <span class="text-xs text-gray-400">{{ format_date(blog.createdAt) }}</span>
+    </div>
+    <a href="/blog/{{ blog.slug }}">
+      <h3 class="text-lg font-semibold text-secondary mb-2 hover:text-primary transition-colors line-clamp-2" style="color: #1e293b;">{{ blog.title }}</h3>
+    </a>
+    <p class="text-sm text-gray-600 mb-4 line-clamp-3">{{ blog.excerpt }}</p>
+    <div class="flex flex-wrap gap-1.5 mb-4">
+      {% for tag in blog.tags[:3] %}
+        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <a href="/blog/{{ blog.slug }}" class="text-sm font-medium text-primary hover:text-primary-dark transition-colors" style="color: #0f766e;">Read More &rarr;</a>
+  </div>
+</article>

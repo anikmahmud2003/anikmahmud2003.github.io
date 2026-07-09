@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}" />
+  <meta name="keywords" content="Dr. Anik Mahmud, Anik Mahmud, MBBS student, Shaheed Ziaur Rahman Medical College, Bogura, medical blog, medical student Bangladesh, doctor, healthcare" />
+  <meta name="author" content="{{ site.author }}" />
+  <meta name="geo.region" content="BD" />
+  <meta name="geo.placename" content="Bogura" />
+  <link rel="canonical" href="{{ site.url }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="{{ site.url }}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{% block og_title %}{{ site.title }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}" />
+  <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ site.title }}" />
+  <meta name="twitter:description" content="{{ site.description }}" />
+  <meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}" />
+  <meta name="twitter:creator" content="@anikmahmud2003" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#0f766e', dark: '#0d5e56', light: '#14b8a6' },
+            secondary: '#1e293b',
+            accent: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: white; color: #1e293b; -webkit-font-smoothing: antialiased; }
+    .prose { max-width: 65ch; line-height: 1.625; }
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: #0f766e; margin-top: 2rem; margin-bottom: 1rem; }
+    .prose h3 { font-size: 1.25rem; font-weight: 600; color: #1e293b; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .prose p { margin-bottom: 1rem; color: #374151; }
+    .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #374151; }
+    .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; color: #374151; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose strong { font-weight: 600; color: #1e293b; }
+    .prose blockquote { border-left-width: 4px; border-color: #0f766e; padding-left: 1rem; font-style: italic; color: #4b5563; margin-top: 1rem; margin-bottom: 1rem; }
+    .admin-content a { color: #0f766e; text-decoration: underline; }
+    .admin-content a:hover { color: #0d5e56; }
+    .admin-content h1 { font-size: 1.875rem; font-weight: 700; color: #1e293b; margin-bottom: 1.5rem; }
+    .admin-content h2 { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
+    .admin-content input[type="text"], .admin-content input[type="email"], .admin-content input[type="password"], .admin-content input[type="url"], .admin-content textarea, .admin-content select { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; }
+    .admin-content input[type="text"]:focus, .admin-content input[type="email"]:focus, .admin-content input[type="password"]:focus, .admin-content input[type="url"]:focus, .admin-content textarea:focus, .admin-content select:focus { outline: none; --tw-ring-color: #0f766e; box-shadow: 0 0 0 2px #0f766e; border-color: transparent; }
+    .admin-content label { display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.25rem; }
+    input:focus, textarea:focus, select:focus { outline: none; --tw-ring-color: #0f766e; box-shadow: 0 0 0 2px #0f766e; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+  </style>
+  {% block extra_head %}{% endblock %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anik Mahmud",
+    "givenName": "Anik",
+    "familyName": "Mahmud",
+    "email": "anikmahmud2003@gmail.com",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Shaheed Ziaur Rahman Medical College",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bogura", "addressCountry": "BD" }
+    },
+    "jobTitle": "MBBS Student",
+    "url": "{{ site.url }}",
+    "sameAs": ["{{ site.links.facebook }}", "{{ site.links.github }}", "{{ site.links.telegram }}"]
+  }
+  </script>
+</head>
+<body>
+  {% block body %}
+    {% include "navbar.html" %}
+    <main class="min-h-screen">{% block content %}{% endblock %}</main>
+    {% include "footer.html" %}
+  {% endblock %}
+</body>
+</html>

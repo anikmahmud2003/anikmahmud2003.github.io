@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ exp.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ exp.summary }}{% endblock %}
+{% block og_title %}{{ exp.title }}{% endblock %}
+{% block og_description %}{{ exp.summary }}{% endblock %}
+{% block extra_head %}
+<meta property="article:published_time" content="{{ exp.date }}" />
+<meta property="article:author" content="{{ site.author }}" />
+{% endblock %}
+{% block content %}
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <a href="/experience" class="inline-flex items-center text-sm text-gray-500 hover:text-primary mb-8" style="color: #0f766e;">&larr; Back to Experiences</a>
+  <header class="mb-8">
+    <div class="flex items-center gap-3 mb-4">
+      {% set type_labels = {'clinical': 'Clinical', 'academic': 'Academic', 'personal': 'Personal', 'other': 'Other'} %}
+      <span class="text-sm font-medium text-green-600 bg-green-50 px-3 py-1 rounded-full capitalize">{{ type_labels.get(exp.type, exp.type) }}</span>
+      <span class="text-sm text-gray-400">{{ format_date(exp.date) }}</span>
+      {% if exp.location %}<span class="text-sm text-gray-400">{{ exp.location }}</span>{% endif %}
+    </div>
+    <h1 class="text-3xl md:text-4xl font-bold text-secondary leading-tight" style="color: #1e293b;">{{ exp.title }}</h1>
+  </header>
+  <div class="bg-gray-50 border-l-4 border-primary p-4 mb-8 rounded-r-lg" style="border-color: #0f766e;">
+    <p class="text-sm text-gray-700 italic">{{ exp.summary }}</p>
+  </div>
+  <div class="prose max-w-none">{{ exp.content|safe }}</div>
+  <div class="border-t border-gray-200 mt-12 pt-8">
+    <a href="/experience" class="text-primary hover:text-primary-dark font-medium" style="color: #0f766e;">&larr; Back to all experiences</a>
+  </div>
+</article>
+{% endblock %}
