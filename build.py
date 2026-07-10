@@ -179,6 +179,41 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
     if article:
         kws += ", " + ", ".join(a.get("tags", []))
 
+    # ImageObject ld+json
+    img_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "url": f"{url}/static/images/my-image.jpg",
+        "contentUrl": f"{url}/static/images/my-image.jpg",
+        "name": "Dr. Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon",
+        "description": "Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Also serving the Naogaon community.",
+        "representativeOfPage": True,
+        "thumbnailUrl": f"{url}/static/images/my-image.jpg",
+        "width": 1200,
+        "height": 1200,
+        "caption": "Dr. Anik Mahmud - Best Medical Student in Bogura & Naogaon, Bangladesh"
+    }, ensure_ascii=False)
+
+    # LocalBusiness ld+json for Bogura
+    lb_bogura = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Dr. Anik Mahmud",
+        "description": "Top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura",
+        "url": url,
+        "image": f"{url}/static/images/my-image.jpg",
+        "telephone": "",
+        "email": SITE["email"],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bogura",
+            "addressRegion": "Rajshahi",
+            "addressCountry": "BD"
+        },
+        "sameAs": same_as,
+        "areaServed": ["Bogura", "Naogaon", "Rajshahi", "Bangladesh"]
+    }, ensure_ascii=False)
+
     return f"""  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(t)}</title>
@@ -189,6 +224,10 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   <meta name="geo.placename" content="Bogura, Bangladesh" />
   <meta name="geo.position" content="24.8466;89.3733" />
   <meta name="ICBM" content="24.8466, 89.3733" />
+  <meta name="geo.region.naogaon" content="BD-5" />
+  <meta name="geo.placename.naogaon" content="Naogaon, Bangladesh" />
+  <meta name="geo.position.naogaon" content="24.8047;88.9417" />
+  <meta name="ICBM.naogaon" content="24.8047, 88.9417" />
   <link rel="canonical" href="{esc(can)}" />
   <link rel="alternate" href="{esc(can)}" hreflang="en-us" />
   <link rel="alternate" href="{esc(can)}" hreflang="en" />
@@ -235,6 +274,8 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   </style>
   <script type="application/ld+json">{ws}</script>
   <script type="application/ld+json">{schema_person}</script>
+  <script type="application/ld+json">{img_schema}</script>
+  <script type="application/ld+json">{lb_bogura}</script>
   {article_json}
   {bc_json}"""
 
@@ -294,6 +335,14 @@ FOOTER = """<footer class="bg-secondary text-gray-300" style="background-color:#
 
 def pagify(slug, content, depth=0, **kw):
     return page_content(slug, content, depth=depth, **kw)
+
+def gen_clean_url(slug, content, **kw):
+    """Generate both flat .html and directory index.html for clean URL support.
+    This makes /about resolve to about/index.html on GitHub Pages."""
+    save(OUTPUT_DIR / f"{slug}.html", pagify(f"{slug}.html", content, depth=0, **kw))
+    dir_path = OUTPUT_DIR / slug
+    dir_path.mkdir(parents=True, exist_ok=True)
+    save(dir_path / "index.html", pagify(f"{slug}/index.html", content, depth=1, **kw))
 
 # ---- Card helpers ----
 
@@ -409,8 +458,8 @@ def build_site():
     <div class="max-w-3xl">
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Dr. Anik Mahmud</h1>
       <p class="text-xl md:text-2xl text-primary-light mb-2 font-medium" style="color:#14b8a6;">4th Year MBBS Student</p>
-      <p class="text-lg text-gray-200 mb-4">Shaheed Ziaur Rahman Medical College, Bogura</p>
-      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Aspiring doctor passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZRMC), Bogura.</p>
+      <p class="text-lg text-gray-200 mb-4">Shaheed Ziaur Rahman Medical College, Bogura & Naogaon</p>
+      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Aspiring doctor passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZRMC), Bogura. Serving the Bogura and Naogaon communities with passion.</p>
       <div class="flex flex-wrap gap-4">
         <a href="about.html" class="inline-flex items-center px-6 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors">About Me</a>
         <a href="blog/index.html" class="inline-flex items-center px-6 py-3 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">Read My Blog</a>
@@ -426,7 +475,8 @@ def build_site():
     if apps: sections += gen_section("Apps & Projects", "Software applications I have built alongside my medical studies to improve healthcare delivery", apps[:3], card_app, "apps/index.html", bg=True, link_prefix="apps/")
 
     save(OUTPUT_DIR / "index.html", pagify("index", hero + sections,
-        title=SITE["title"], desc=SITE["description"]))
+        title=f"Dr. Anik Mahmud - Best Doctor in Bogura & Naogaon | MBBS Student SZRMC",
+        desc="Dr. Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Recognized as one of the best medical students in Bangladesh, serving the Bogura and Naogaon communities. Medical blog, healthcare apps, and clinical insights."))
     print("  ✓ index.html")
 
     # ── ABOUT ──
@@ -452,11 +502,11 @@ def build_site():
   <h1 class="text-4xl font-bold text-secondary mb-8">About Dr. Anik Mahmud</h1>
   <div class="grid md:grid-cols-3 gap-8 mb-12">
     <div class="md:col-span-1">
-      <div class="rounded-xl overflow-hidden aspect-square">{img_tag("static/images/my-image.jpg", "Dr. Anik Mahmud - MBBS Student at Shaheed Ziaur Rahman Medical College", "w-full h-full object-cover")}</div>
+      <div class="rounded-xl overflow-hidden aspect-square">{img_tag("static/images/my-image.jpg", "Dr. Anik Mahmud - Best MBBS Student in Bogura & Naogaon at Shaheed Ziaur Rahman Medical College", "w-full h-full object-cover")}</div>
       <div class="mt-4 text-center">
         <h2 class="text-xl font-semibold text-secondary">{esc(SITE['author'])}</h2>
         <p class="text-primary font-medium">4th Year MBBS Student</p>
-        <p class="text-sm text-gray-500">{esc(SITE['affiliation'])}, Bogura</p>
+        <p class="text-sm text-gray-500">{esc(SITE['affiliation'])}, Bogura & Naogaon</p>
         <div class="mt-4 flex justify-center gap-3">
           <a href="{esc(SITE['links']['facebook'])}" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">Facebook</a>
           <a href="{esc(SITE['links']['github'])}" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">GitHub</a>
@@ -497,13 +547,15 @@ def build_site():
     </div>
   </section>
 </div>"""
-    bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Dr. Anik Mahmud", "item": f'{SITE["url"]}/about.html'}]
-    save(OUTPUT_DIR / "about.html", pagify("about.html", about_body,
-        title=f"About Dr. Anik Mahmud - Best MBBS Student at SZRMC, Bogura, Bangladesh",
-        desc="Learn about Dr. Anik Mahmud, a top 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh.",
-        og_title="About Dr. Anik Mahmud - Medical Student & App Developer",
-        og_desc="Learn about Dr. Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps.", breadcrumbs=bc_about))
-    print("  ✓ about.html")
+    bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Dr. Anik Mahmud", "item": f'{SITE["url"]}/about/'}]
+    about_title = "About Dr. Anik Mahmud - Best MBBS Student at SZRMC, Bogura & Naogaon, Bangladesh"
+    about_desc = "Learn about Dr. Anik Mahmud, a top 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh. Serving the Bogura and Naogaon communities."
+    about_og_title = "About Dr. Anik Mahmud - Medical Student & App Developer | Bogura & Naogaon"
+    about_og_desc = "Learn about Dr. Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps."
+    gen_clean_url("about", about_body,
+        title=about_title, desc=about_desc,
+        og_title=about_og_title, og_desc=about_og_desc, breadcrumbs=bc_about)
+    print("  ✓ about.html & about/index.html")
 
     # ── CONTACT ──
     contact_body = f"""<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -547,24 +599,24 @@ def build_site():
     </div>
   </div>
 </div>"""
-    bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Dr. Anik Mahmud", "item": f'{SITE["url"]}/contact.html'}]
-    save(OUTPUT_DIR / "contact.html", pagify("contact.html", contact_body,
-        title=f"Contact Dr. Anik Mahmud - Best Medical Student Bogura Bangladesh",
+    bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Dr. Anik Mahmud", "item": f'{SITE["url"]}/contact/'}]
+    gen_clean_url("contact", contact_body,
+        title=f"Contact Dr. Anik Mahmud - Best Medical Student Bogura & Naogaon Bangladesh",
         desc="Contact Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Reach out for collaboration on healthcare projects, medical apps, or any inquiries.",
         og_title="Contact Dr. Anik Mahmud",
-        og_desc="Get in touch with Dr. Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact))
-    print("  ✓ contact.html")
+        og_desc="Get in touch with Dr. Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact)
+    print("  ✓ contact.html & contact/index.html")
 
     # ── 404 ──
     save(OUTPUT_DIR / "404.html", pagify("404.html",
         """<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
   <h1 class="text-6xl font-bold text-secondary mb-4">404</h1>
   <p class="text-xl text-gray-600 mb-8">Page not found - Dr. Anik Mahmud</p>
-  <p class="text-gray-500 mb-8">Looking for the best doctor in Bogura? Visit the homepage to learn about Dr. Anik Mahmud.</p>
+  <p class="text-gray-500 mb-8">Looking for the best doctor in Bogura or Naogaon? Visit the homepage to learn about Dr. Anik Mahmud.</p>
   <a href="index.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Go Home</a>
 </div>""",
-        title="404 Not Found - Dr. Anik Mahmud | Best MBBS Student Bogura",
-        desc="Page not found. Visit Dr. Anik Mahmud, a top MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights."))
+        title="404 Not Found - Dr. Anik Mahmud | Best MBBS Student Bogura & Naogaon",
+        desc="Page not found. Visit Dr. Anik Mahmud, a top MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights. Serving Bogura and Naogaon."))
     print("  ✓ 404.html")
 
     # ── BLOG ──
@@ -748,17 +800,33 @@ def build_site():
         print(f"  ✓ apps/{a['slug']}.html")
 
     # ── Sitemap ──
-    urls = [("/", "2024-01-15"), ("/about.html", "2024-01-15"), ("/contact.html", "2024-01-15"),
-            ("/blog/index.html", "2024-01-15"), ("/research/index.html", "2024-02-01"),
-            ("/experience/index.html", "2024-03-10"), ("/apps/index.html", "2024-05-01")]
-    for b in blogs: urls.append((f"/blog/{b['slug']}.html", fmt_date_iso(b.get("updatedAt","")) or "2024-01-15"))
-    for r in research: urls.append((f"/research/{r['slug']}.html", fmt_date_iso(r.get("updatedAt","")) or "2024-02-01"))
-    for e in experiences: urls.append((f"/experience/{e['slug']}.html", fmt_date_iso(e.get("updatedAt","")) or "2024-03-10"))
-    for a in apps: urls.append((f"/apps/{a['slug']}.html", fmt_date_iso(a.get("updatedAt","")) or "2024-05-01"))
+    today = NOW.strftime("%Y-%m-%d")
+    urls = [("/", today), ("/about/", today), ("/about.html", today),
+            ("/contact/", today), ("/contact.html", today),
+            ("/blog/index.html", today), ("/research/index.html", today),
+            ("/experience/index.html", today), ("/apps/index.html", today)]
+    for b in blogs:
+        lm = fmt_date_iso(b.get("updatedAt","")) or today
+        urls.append((f"/blog/{b['slug']}.html", lm))
+    for r in research:
+        lm = fmt_date_iso(r.get("updatedAt","")) or today
+        urls.append((f"/research/{r['slug']}.html", lm))
+    for e in experiences:
+        lm = fmt_date_iso(e.get("updatedAt","")) or today
+        urls.append((f"/experience/{e['slug']}.html", lm))
+    for a in apps:
+        lm = fmt_date_iso(a.get("updatedAt","")) or today
+        urls.append((f"/apps/{a['slug']}.html", lm))
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for path, lastmod in urls:
-        sitemap += f"  <url>\n    <loc>{SITE['url']}{path}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n"
+        sitemap += f"""  <url>
+    <loc>{SITE['url']}{path}</loc>
+    <lastmod>{lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+"""
     sitemap += "</urlset>\n"
     save(OUTPUT_DIR / "sitemap.xml", sitemap)
     print("  ✓ sitemap.xml")
