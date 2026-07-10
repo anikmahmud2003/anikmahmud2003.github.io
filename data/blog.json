@@ -1,19 +1,28 @@
 [
   {
-    "id": "welcome",
-    "title": "Welcome to My Medical Journey",
-    "slug": "welcome-to-my-medical-journey",
-    "excerpt": "Starting my journey as a medical student at Shaheed Ziaur Rahman Medical College, Bogura. Here's what you can expect from this blog.",
-    "content": "<h2>Hello and Welcome!</h2><p>I am Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. This is my personal space where I share my medical journey, knowledge, and experiences.</p><p>Through this blog, I aim to document my path to becoming a doctor, share study resources, discuss medical cases, and connect with fellow medical students and professionals.</p><h3>What to Expect</h3><ul><li>Medical study guides and tips</li><li>Clinical experiences and case discussions</li><li>Research updates and findings</li><li>Medical technology and innovations</li><li>Personal growth and motivation</li></ul><p>Stay tuned for regular updates. Feel free to connect with me through the contact page!</p>",
-    "category": "Personal",
-    "tags": [
-      "welcome",
-      "medical student",
-      "introduction"
-    ],
+    "id": "med-dx-rx-android",
+    "title": "Med-Dx Rx - Medical Diagnosis & Prescription Android App",
+    "slug": "med-dx-rx-android-app",
+    "excerpt": "Introducing Med-Dx Rx, an Android application built for doctors to manage diagnosis and prescriptions efficiently from their mobile devices.",
+    "content": "<h2>Introducing Med-Dx Rx for Android</h2><p>Med-Dx Rx is an Android application I developed to help doctors manage patient diagnoses and prescriptions directly from their smartphones. The app is designed to be lightweight, fast, and intuitive for busy healthcare professionals.</p><h3>Why I Built It</h3><p>During my clinical rotations at SZRMC Hospital, I noticed that many doctors still relied on paper prescriptions and manual record-keeping. I wanted to create a simple yet powerful tool that could digitalize this process without requiring complex infrastructure.</p><h3>Key Features</h3><ul><li>Patient diagnosis recording and management</li><li>Digital prescription generation</li><li>Patient history tracking</li><li>Offline capability for remote areas</li><li>Easy sharing via Telegram and other platforms</li></ul><h3>Technology Stack</h3><p>Built with Java for Android, with local SQLite storage ensuring data privacy and offline functionality.</p><p>Download and try it out on Telegram: <a href=\"https://t.me/anikmahmud_szmc32/134\" target=\"_blank\" rel=\"noopener noreferrer\">t.me/anikmahmud_szmc32/134</a></p>",
+    "category": "Technology",
+    "tags": ["android", "medical app", "prescription", "diagnosis", "digital health"],
     "coverImage": "",
     "published": true,
-    "createdAt": "2024-01-15T00:00:00.000Z",
-    "updatedAt": "2024-01-15T00:00:00.000Z"
+    "createdAt": "2025-06-01T00:00:00.000Z",
+    "updatedAt": "2025-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "ppd-generator-web",
+    "title": "PPD Generator - Web Tool for Medical Professionals",
+    "slug": "ppd-generator-web-tool",
+    "excerpt": "PPD Generator is a web application that helps healthcare professionals generate and manage PPD (Purified Protein Derivative) test records and related medical documentation.",
+    "content": "<h2>Introducing PPD Generator</h2><p>PPD Generator is a web-based tool designed to help medical professionals generate and manage Purified Protein Derivative (PPD) test documentation efficiently. The application is live at <a href=\"https://ppgen.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">ppgen.onrender.com</a>.</p><h3>Purpose</h3><p>TB screening is an important part of clinical practice, and proper documentation of PPD tests is essential. This tool simplifies the process of generating test records, tracking results, and maintaining patient data.</p><h3>Key Features</h3><ul><li>PPD test record generation</li><li>Patient data management</li><li>Result tracking and reporting</li><li>Responsive design for desktop and mobile</li></ul><h3>Technology Stack</h3><p>Built with Python/Django, HTML, CSS, and JavaScript. Hosted on Render for reliable uptime.</p><p>Visit the live app: <a href=\"https://ppgen.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">ppgen.onrender.com</a></p>",
+    "category": "Technology",
+    "tags": ["web app", "PPD", "medical tool", "Django", "TB screening"],
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2025-06-10T00:00:00.000Z",
+    "updatedAt": "2025-06-10T00:00:00.000Z"
   }
 ]

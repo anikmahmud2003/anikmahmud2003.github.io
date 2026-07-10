@@ -1,0 +1,34 @@
+{
+  "name": "Dr. Anik Mahmud",
+  "title": "Dr. Anik Mahmud - MBBS Student | Medical Blog & Research",
+  "description": "Personal website of Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical blog and software apps for healthcare.",
+  "url": "https://anik-mahmud.online",
+  "ogImage": "/static/images/my-image.jpg",
+  "author": "Anik Mahmud",
+  "email": "anikmahmud2003@gmail.com",
+  "location": "Bogura, Bangladesh",
+  "affiliation": "Shaheed Ziaur Rahman Medical College",
+  "jobTitle": "4th Year MBBS Student",
+  "googleVerification": "YOUR_GOOGLE_VERIFICATION_CODE",
+  "links": {
+    "twitter": "https://twitter.com/anikmahmud2003",
+    "github": "https://github.com/anikmahmud2003",
+    "facebook": "https://www.facebook.com/anik.mahamud.2003",
+    "telegram": "https://t.me/anikmahmud_szmc32"
+  },
+  "navLinks": [
+    {"href": "/", "label": "Home"},
+    {"href": "/about.html", "label": "About"},
+    {"href": "/blog/index.html", "label": "Blog"},
+    {"href": "/apps/index.html", "label": "Apps"},
+    {"href": "/contact.html", "label": "Contact"}
+  ],
+  "certificates": [
+    {"title": "HTML", "issuer": "Sololearn", "date": "2023", "credentialUrl": "", "imageUrl": "/static/images/html.jpg", "category": "tech"},
+    {"title": "CSS", "issuer": "Sololearn", "date": "2023", "credentialUrl": "", "imageUrl": "/static/images/css.jpg", "category": "tech"},
+    {"title": "JavaScript", "issuer": "Sololearn", "date": "2024", "credentialUrl": "", "imageUrl": "/static/images/js.jpg", "category": "tech"},
+    {"title": "Python for Beginners", "issuer": "Sololearn", "date": "2023", "credentialUrl": "", "imageUrl": "/static/images/python.jpg", "category": "tech"},
+    {"title": "C Programming", "issuer": "Sololearn", "date": "2024", "credentialUrl": "", "imageUrl": "/static/images/c.jpg", "category": "tech"},
+    {"title": "Responsive Web Design", "issuer": "Sololearn", "date": "2024", "credentialUrl": "", "imageUrl": "/static/images/responsive.jpg", "category": "tech"}
+  ]
+}

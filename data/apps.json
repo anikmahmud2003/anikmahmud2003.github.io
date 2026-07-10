@@ -1,17 +1,32 @@
 [
   {
-    "id": "med-track",
-    "title": "MedTrack - Patient Management System",
-    "slug": "medtrack-patient-management",
-    "description": "A web application for tracking patient records, appointments, and medical history built with Django.",
-    "content": "<h2>MedTrack Overview</h2><p>MedTrack is a patient management system I developed to help clinics manage patient records efficiently. Features include patient registration, appointment scheduling, and medical history tracking.</p><h3>Key Features</h3><ul><li>Patient registration and profile management</li><li>Appointment scheduling with reminders</li><li>Medical history and prescription tracking</li><li>Search and filter functionality</li></ul><h3>Tech Stack</h3><p>Django, PostgreSQL, Bootstrap 5, jQuery</p>",
-    "platform": "Web",
-    "techStack": "Django, PostgreSQL, Bootstrap 5",
+    "id": "med-dx-rx-android",
+    "title": "Med-Dx Rx - Android App",
+    "slug": "med-dx-rx-android",
+    "description": "An Android application for doctors to manage medical diagnosis and prescriptions digitally from their mobile devices.",
+    "content": "<h2>Med-Dx Rx Android App</h2><p>Med-Dx Rx is a powerful Android application designed to help doctors manage patient diagnoses and prescriptions right from their smartphones. The app provides an intuitive interface for recording patient information, generating digital prescriptions, and maintaining medical records.</p><h3>Features</h3><ul><li>Digital prescription generation</li><li>Patient diagnosis tracking</li><li>Medical history management</li><li>Offline support</li><li>Easy sharing via messaging platforms</li></ul><p>Download: <a href=\"https://t.me/anikmahmud_szmc32/134\" target=\"_blank\" rel=\"noopener noreferrer\">Available on Telegram</a></p>",
+    "platform": "Android",
+    "techStack": "Java, SQLite, Android SDK",
     "appUrl": "",
-    "githubUrl": "https://github.com/anikmahmud2003/medtrack",
+    "githubUrl": "",
     "coverImage": "",
     "published": true,
-    "createdAt": "2024-05-01T00:00:00.000Z",
-    "updatedAt": "2024-05-01T00:00:00.000Z"
+    "createdAt": "2025-06-01T00:00:00.000Z",
+    "updatedAt": "2025-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "ppd-generator-web",
+    "title": "PPD Generator - Web App",
+    "slug": "ppd-generator-web",
+    "description": "A web-based tool for healthcare professionals to generate and manage PPD (Purified Protein Derivative) test records and medical documentation.",
+    "content": "<h2>PPD Generator Web App</h2><p>PPD Generator is a web application that simplifies the process of generating Purified Protein Derivative (PPD) test documentation for healthcare professionals. The tool streamlines TB screening record management.</p><h3>Features</h3><ul><li>PPD test record generation</li><li>Patient data management</li><li>Result documentation</li><li>Responsive design working on all devices</li></ul><p>Live at: <a href=\"https://ppgen.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">ppgen.onrender.com</a></p>",
+    "platform": "Web",
+    "techStack": "Python, Django, HTML, CSS, JavaScript",
+    "appUrl": "https://ppgen.onrender.com",
+    "githubUrl": "",
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2025-06-10T00:00:00.000Z",
+    "updatedAt": "2025-06-10T00:00:00.000Z"
   }
 ]

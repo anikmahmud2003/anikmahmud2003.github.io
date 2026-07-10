@@ -1,16 +1,1 @@
-[
-  {
-    "id": "sample-experience-1",
-    "title": "My First Clinical Rotation in Medicine Ward",
-    "slug": "first-clinical-rotation-medicine-ward",
-    "summary": "A memorable experience during my first clinical posting in the Medicine ward at Shaheed Ziaur Rahman Medical College Hospital.",
-    "content": "<h2>First Day in Medicine Ward</h2><p>Walking into the Medicine ward for the first time was both exciting and nerve-wracking. The smell of antiseptic, the busy nurses, and the long rows of patients taught me what real medicine looks like.</p><h3>Learning from Patients</h3><p>One case that particularly touched me was a 60-year-old gentleman with COPD. His history of smoking for 40 years was a stark reminder of what we learn in preventive medicine.</p><h3>Bedside Teaching</h3><p>Our professor's bedside teaching was invaluable. Learning to take a proper history, doing systematic examinations, and correlating with investigations - these are skills no book can teach.</p><h3>Key Takeaways</h3><ul><li>Communication with patients is as important as clinical knowledge</li><li>Teamwork in healthcare is essential</li><li>Every patient has something to teach you</li></ul><p>This rotation reinforced my passion for medicine and my commitment to becoming a compassionate doctor.</p>",
-    "type": "clinical",
-    "date": "2024-03-10",
-    "location": "SZRMC Hospital, Bogura",
-    "coverImage": "",
-    "published": true,
-    "createdAt": "2024-03-10T00:00:00.000Z",
-    "updatedAt": "2024-03-10T00:00:00.000Z"
-  }
-]
+[]
