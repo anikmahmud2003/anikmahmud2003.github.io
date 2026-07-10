@@ -89,8 +89,13 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
     can = canonical or f"{url}/{slug}" if slug != "index" else url
     img_dim = SITE.get("ogImageWidth", 1200), SITE.get("ogImageHeight", 630)
 
-    # breadcrumb ld+json (unused for now, kept for future)
+    # breadcrumb ld+json
     bc_json = ""
+    if breadcrumbs:
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": []}
+        for i, crumb in enumerate(breadcrumbs):
+            bc["itemListElement"].append({"@type": "ListItem", "position": i+1, "name": crumb["name"], "item": crumb.get("item", url)})
+        bc_json = f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>'
 
     # person ld+json
     same_as = [SITE["links"]["facebook"], SITE["links"]["github"], SITE["links"]["telegram"]]
@@ -110,25 +115,42 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
         "knowsAbout": ["Medicine", "Healthcare", "Medical Research", "Web Development"],
     }, ensure_ascii=False)
 
-    # article ld+json
+    # article ld+json / software app ld+json
     article_json = ""
+    schema_extra = ""
     if article:
         a = article
-        art = {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": a["title"],
-            "description": a.get("excerpt") or a.get("abstract") or a.get("summary") or a.get("description", ""),
-            "author": {"@type": "Person", "name": SITE["author"]},
-            "datePublished": fmt_date_iso(a.get("createdAt") or a.get("publishedDate") or a.get("date", "")),
-            "dateModified": fmt_date_iso(a.get("updatedAt") or a.get("createdAt") or ""),
-            "image": f"{url}/static/images/my-image.jpg",
-            "publisher": {"@type": "Person", "name": SITE["author"]},
-            "mainEntityOfPage": can,
-        }
-        if a.get("tags"):
-            art["keywords"] = ", ".join(a["tags"])
-        article_json = f"""<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>"""
+        if "platform" in a and a.get("platform"):
+            art = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": a["title"],
+                "description": a.get("description", ""),
+                "applicationCategory": "HealthApplication",
+                "operatingSystem": a.get("platform", "Web"),
+                "author": {"@type": "Person", "name": SITE["author"]},
+                "datePublished": fmt_date_iso(a.get("createdAt", "")),
+                "dateModified": fmt_date_iso(a.get("updatedAt", "") or a.get("createdAt", "")),
+            }
+            if a.get("appUrl"): art["url"] = a["appUrl"]
+            if a.get("downloadUrl"): art["downloadUrl"] = a["downloadUrl"]
+            article_json = f"""<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>"""
+        else:
+            art = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": a["title"],
+                "description": a.get("excerpt") or a.get("abstract") or a.get("summary") or a.get("description", ""),
+                "author": {"@type": "Person", "name": SITE["author"]},
+                "datePublished": fmt_date_iso(a.get("createdAt") or a.get("publishedDate") or a.get("date", "")),
+                "dateModified": fmt_date_iso(a.get("updatedAt") or a.get("createdAt") or ""),
+                "image": f"{url}/static/images/my-image.jpg",
+                "publisher": {"@type": "Person", "name": SITE["author"]},
+                "mainEntityOfPage": can,
+            }
+            if a.get("tags"):
+                art["keywords"] = ", ".join(a["tags"])
+            article_json = f"""<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>"""
 
     # website schema with search
     ws = json.dumps({
@@ -153,15 +175,23 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
         for tag in a.get("tags", []):
             extra_meta += f'\n  <meta property="article:tag" content="{esc(tag)}" />'
 
+    kws = SITE.get("keywords", "")
+    if article:
+        kws += ", " + ", ".join(a.get("tags", []))
+
     return f"""  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(t)}</title>
   <meta name="description" content="{esc(d)}" />
-  <meta name="keywords" content="Dr. Anik Mahmud, Anik Mahmud, MBBS student, Shaheed Ziaur Rahman Medical College, Bogura, medical blog, Bangladesh medical student, doctor, healthcare, medical research Bangladesh, SZRMC" />
+  <meta name="keywords" content="{esc(kws)}" />
   <meta name="author" content="{esc(SITE['author'])}" />
-  <meta name="geo.region" content="BD" />
-  <meta name="geo.placename" content="Bogura" />
+  <meta name="geo.region" content="BD-5" />
+  <meta name="geo.placename" content="Bogura, Bangladesh" />
+  <meta name="geo.position" content="24.8466;89.3733" />
+  <meta name="ICBM" content="24.8466, 89.3733" />
   <link rel="canonical" href="{esc(can)}" />
+  <link rel="alternate" href="{esc(can)}" hreflang="en-us" />
+  <link rel="alternate" href="{esc(can)}" hreflang="en" />
   <meta property="og:type" content="{'article' if article else 'website'}" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="{esc(can)}" />
@@ -180,8 +210,8 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   <meta name="twitter:title" content="{esc(ot)}" />
   <meta name="twitter:description" content="{esc(od)}" />
   <meta name="twitter:image" content="{esc(oi)}" />
-  <meta name="robots" content="index, follow" />
-  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large" />
   <meta name="google-site-verification" content="{esc(SITE['googleVerification'])}" />
   {extra_meta.strip()}
   <script src="https://cdn.tailwindcss.com"></script>
@@ -205,7 +235,8 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   </style>
   <script type="application/ld+json">{ws}</script>
   <script type="application/ld+json">{schema_person}</script>
-  {article_json}"""
+  {article_json}
+  {bc_json}"""
 
 NAVBAR = """<nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -322,9 +353,10 @@ def card_experience(e, link_prefix="experience/"):
 def card_app(a, link_prefix="apps/"):
     tech = f'<p class="text-xs text-gray-400 mb-4"><span class="font-medium">Tech:</span> {esc(a.get("techStack",""))}</p>' if a.get("techStack") else ""
     link = f'{link_prefix}{esc(a["slug"])}.html'
-    lnk = f'<a href="{link}" class="text-sm font-medium text-primary hover:text-primary-dark transition-colors">Details &rarr;</a>'
-    if a.get("appUrl"): lnk += f'\n      <a href="{esc(a["appUrl"])}" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 hover:text-primary transition-colors">Live Demo &rarr;</a>'
-    if a.get("githubUrl"): lnk += f'\n      <a href="{esc(a["githubUrl"])}" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 hover:text-primary transition-colors">Source Code &rarr;</a>'
+    lnk = f'<a href="{link}" class="inline-flex items-center px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg hover:bg-gray-200 transition-colors">Details &rarr;</a>'
+    if a.get("appUrl"): lnk += f'\n      <a href="{esc(a["appUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-medium rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-sm">Live Demo &rarr;</a>'
+    if a.get("downloadUrl"): lnk += f'\n      <a href="{esc(a["downloadUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-medium rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-sm">Download &rarr;</a>'
+    if a.get("githubUrl"): lnk += f'\n      <a href="{esc(a["githubUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 border border-gray-300 text-gray-600 text-xs font-medium rounded-lg hover:bg-gray-50 transition-colors">Source Code &rarr;</a>'
     return f"""<article class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
   <div class="p-6">
     <div class="flex items-center gap-2 mb-3">
@@ -465,11 +497,12 @@ def build_site():
     </div>
   </section>
 </div>"""
+    bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Dr. Anik Mahmud", "item": f'{SITE["url"]}/about.html'}]
     save(OUTPUT_DIR / "about.html", pagify("about.html", about_body,
-        title=f"About Dr. Anik Mahmud - MBBS Student at SZRMC, Bogura",
-        desc="Learn about Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and researcher passionate about healthcare technology.",
-        og_title="About Dr. Anik Mahmud - Medical Student & Developer",
-        og_desc="Medical student, software developer, and researcher from Bangladesh."))
+        title=f"About Dr. Anik Mahmud - Best MBBS Student at SZRMC, Bogura, Bangladesh",
+        desc="Learn about Dr. Anik Mahmud, a top 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh.",
+        og_title="About Dr. Anik Mahmud - Medical Student & App Developer",
+        og_desc="Learn about Dr. Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps.", breadcrumbs=bc_about))
     print("  ✓ about.html")
 
     # ── CONTACT ──
@@ -514,11 +547,12 @@ def build_site():
     </div>
   </div>
 </div>"""
+    bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Dr. Anik Mahmud", "item": f'{SITE["url"]}/contact.html'}]
     save(OUTPUT_DIR / "contact.html", pagify("contact.html", contact_body,
-        title=f"Contact Dr. Anik Mahmud - Get in Touch",
-        desc="Contact Anik Mahmud, MBBS student at Shaheed Ziaur Rahman Medical College. Reach out for collaboration, questions about medicine, or healthcare technology projects.",
-        og_title="Contact - Dr. Anik Mahmud",
-        og_desc="Get in touch with Anik Mahmud for collaboration or questions."))
+        title=f"Contact Dr. Anik Mahmud - Best Medical Student Bogura Bangladesh",
+        desc="Contact Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Reach out for collaboration on healthcare projects, medical apps, or any inquiries.",
+        og_title="Contact Dr. Anik Mahmud",
+        og_desc="Get in touch with Dr. Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact))
     print("  ✓ contact.html")
 
     # ── 404 ──
@@ -526,10 +560,11 @@ def build_site():
         """<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
   <h1 class="text-6xl font-bold text-secondary mb-4">404</h1>
   <p class="text-xl text-gray-600 mb-8">Page not found - Dr. Anik Mahmud</p>
+  <p class="text-gray-500 mb-8">Looking for the best doctor in Bogura? Visit the homepage to learn about Dr. Anik Mahmud.</p>
   <a href="index.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Go Home</a>
 </div>""",
-        title="404 Not Found - Dr. Anik Mahmud",
-        desc="The page you are looking for does not exist. Visit the homepage of Dr. Anik Mahmud."))
+        title="404 Not Found - Dr. Anik Mahmud | Best MBBS Student Bogura",
+        desc="Page not found. Visit Dr. Anik Mahmud, a top MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights."))
     print("  ✓ 404.html")
 
     # ── BLOG ──
@@ -543,10 +578,10 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{blog_list}</div>
 </div>""", depth=1,
-        title=f"Medical Blog - Dr. Anik Mahmud | MBBS Student at SZRMC, Bogura",
-        desc="Read medical blog posts by Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College. Insights on clinical experiences, study tips, and medical knowledge.",
+        title=f"Medical Blog - Dr. Anik Mahmud | Best Medical Student Bogura",
+        desc="Read the medical blog by Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Insights on healthcare technology, medical apps, and clinical experiences in Bangladesh.",
         og_title="Medical Blog by Dr. Anik Mahmud",
-        og_desc="Medical insights and experiences from a MBBS student at SZRMC, Bogura."))
+        og_desc="Medical insights from Dr. Anik Mahmud, MBBS student at SZRMC, Bogura."))
     print(f"  ✓ blog/index.html")
 
     for b in blogs:
@@ -568,9 +603,10 @@ def build_site():
 </article>"""
         desc = b.get("excerpt", "")
         t = f'{b["title"]} - Dr. Anik Mahmud | Medical Blog'
+        bc_blog = [{"name": "Home", "item": SITE["url"]}, {"name": "Blog", "item": f'{SITE["url"]}/blog/index.html'}, {"name": b["title"], "item": f'{SITE["url"]}/blog/{b["slug"]}.html'}]
         save(blog_dir / f"{b['slug']}.html", pagify(f"blog/{b['slug']}.html", body, depth=1,
             title=t, desc=desc, og_title=b["title"], og_desc=desc,
-            article=b))
+            breadcrumbs=bc_blog, article=b))
         print(f"  ✓ blog/{b['slug']}.html")
 
     # ── RESEARCH ──
@@ -679,15 +715,16 @@ def build_site():
     <a href="../contact.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Let's Work Together</a>
   </div>
 </div>""", depth=1,
-        title=f"Apps & Projects - Dr. Anik Mahmud | Software Developer & Medical Student",
-        desc="Apps and projects built by Anik Mahmud, a medical student and software developer. Showcasing healthcare applications and web development work.",
-        og_title="Apps - Dr. Anik Mahmud",
-        og_desc="Software projects by Anik Mahmud, medical student and developer."))
+        title=f"Healthcare Apps by Dr. Anik Mahmud - Medical Software Bangladesh",
+        desc="Medical software and healthcare apps developed by Dr. Anik Mahmud. Including Med-Dx Rx Android app for diagnosis and prescriptions, and PPD Generator web tool for TB screening.",
+        og_title="Healthcare Apps - Dr. Anik Mahmud",
+        og_desc="Medical apps built by Dr. Anik Mahmud for healthcare professionals in Bangladesh."))
     print(f"  ✓ apps/index.html")
 
     for a in apps:
-        btn_demo = f'<a href="{esc(a["appUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors">Live Demo &rarr;</a>' if a.get("appUrl") else ""
-        btn_code = f'<a href="{esc(a["githubUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors">View Source Code &rarr;</a>' if a.get("githubUrl") else ""
+        btn_demo = f'<a href="{esc(a["appUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-semibold rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-md">Live Demo &rarr;</a>' if a.get("appUrl") else ""
+        btn_down = f'<a href="{esc(a["downloadUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-md">Download &rarr;</a>' if a.get("downloadUrl") else ""
+        btn_code = f'<a href="{esc(a["githubUrl"])}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 border-2 border-gray-300 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-50 transition-colors">View Source Code &rarr;</a>' if a.get("githubUrl") else ""
         body = f"""<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
   <a href="index.html" class="inline-flex items-center text-sm text-gray-500 hover:text-primary mb-8">&larr; Back to Apps</a>
   <header class="mb-8">
@@ -697,16 +734,17 @@ def build_site():
     <h1 class="text-3xl md:text-4xl font-bold text-secondary leading-tight">{esc(a["title"])}</h1>
     <p class="text-sm text-gray-500 mt-3"><span class="font-medium">Tech Stack:</span> {esc(a.get("techStack",""))}</p>
   </header>
-  <div class="flex flex-wrap gap-3 mb-8">{btn_demo}{btn_code}</div>
+  <div class="flex flex-wrap gap-3 mb-8">{btn_demo}{btn_down}{btn_code}</div>
   <div class="prose max-w-none">{a["content"]}</div>
   <div class="border-t border-gray-200 mt-12 pt-8">
     <a href="index.html" class="text-primary hover:text-primary-dark font-medium">&larr; Back to all apps</a>
   </div>
 </article>"""
         desc = a.get("description", "")
+        bc = [{"name": "Home", "item": SITE["url"]}, {"name": "Apps", "item": f'{SITE["url"]}/apps/index.html'}, {"name": a["title"], "item": f'{SITE["url"]}/apps/{a["slug"]}.html'}]
         save(apps_dir / f"{a['slug']}.html", pagify(f"apps/{a['slug']}.html", body, depth=1,
-            title=f'{a["title"]} - Dr. Anik Mahmud | Project', desc=desc,
-            og_title=a["title"], og_desc=desc, article=a))
+            title=f'{a["title"]} - Dr. Anik Mahmud | Healthcare App', desc=desc,
+            og_title=a["title"], og_desc=desc, breadcrumbs=bc, article=a))
         print(f"  ✓ apps/{a['slug']}.html")
 
     # ── Sitemap ──
