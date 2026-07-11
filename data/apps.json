@@ -29,5 +29,20 @@
     "published": true,
     "createdAt": "2025-06-10T00:00:00.000Z",
     "updatedAt": "2025-06-10T00:00:00.000Z"
+  },
+  {
+    "id": "food-market-fatikchari",
+    "title": "Food Market Fatikchari",
+    "slug": "food-market-fatikchari",
+    "description": "A local online marketplace for fresh food delivery in Fatikchari. Order from the best local sellers with fast delivery.",
+    "content": "<h2>Food Market Fatikchari</h2><p>Food Market Fatikchari is a local online marketplace that connects buyers with the best local food sellers in Fatikchari. The platform offers fresh food, groceries, and daily essentials delivered fast to your doorstep.</p><h3>Features</h3><ul><li>Local food marketplace with nearby seller listings</li><li>Fresh food, groceries, and cloud kitchen ordering</li><li>Cart and checkout system with bkash/Nagad payment support</li><li>Seller and rider registration portals</li><li>Location-based delivery distance and fee calculation</li><li>Responsive design working on all devices</li></ul><p>Live at: <a href=\"https://food-market-fatikchari.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">food-market-fatikchari.onrender.com</a></p>",
+    "platform": "Web",
+    "techStack": "React, Node.js, Tailwind CSS",
+    "appUrl": "https://food-market-fatikchari.onrender.com",
+    "githubUrl": "",
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2026-07-11T00:00:00.000Z",
+    "updatedAt": "2026-07-11T00:00:00.000Z"
   }
 ]
