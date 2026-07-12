@@ -16,11 +16,11 @@
     "updatedAt": "2025-06-01T00:00:00.000Z"
   },
   {
-    "id": "ppd-generator-web",
-    "title": "PPD Generator - Web App",
-    "slug": "ppd-generator-web",
-    "description": "A web-based tool for healthcare professionals to generate and manage PPD (Purified Protein Derivative) test records and medical documentation.",
-    "content": "<h2>PPD Generator Web App</h2><p>PPD Generator is a web application that simplifies the process of generating Purified Protein Derivative (PPD) test documentation for healthcare professionals. The tool streamlines TB screening record management.</p><h3>Features</h3><ul><li>PPD test record generation</li><li>Patient data management</li><li>Result documentation</li><li>Responsive design working on all devices</li></ul><p>Live at: <a href=\"https://ppgen.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">ppgen.onrender.com</a></p>",
+    "id": "medical-dx-rx-web",
+    "title": "Medical Dx Rx - Web App",
+    "slug": "medical-dx-rx-web",
+    "description": "The web version of Medical Dx Rx - a prescription and diagnosis management tool for healthcare professionals to manage medical records and documentation.",
+    "content": "<h2>Medical Dx Rx Web App</h2><p>Medical Dx Rx is the web version of the Medical Dx Rx platform, designed to help healthcare professionals manage diagnoses, prescriptions, and medical documentation efficiently. The tool streamlines medical record management with an intuitive interface.</p><h3>Features</h3><ul><li>Digital prescription generation</li><li>Patient diagnosis tracking</li><li>Medical history management</li><li>Responsive design working on all devices</li></ul><p>Live at: <a href=\"https://ppgen.onrender.com\" target=\"_blank\" rel=\"noopener noreferrer\">ppgen.onrender.com</a></p>",
     "platform": "Web",
     "techStack": "Python, Django, HTML, CSS, JavaScript",
     "appUrl": "https://ppgen.onrender.com",

@@ -768,7 +768,7 @@ def build_site():
   </div>
 </div>""", depth=1,
         title=f"Healthcare Apps by Dr. Anik Mahmud - Medical Software Bangladesh",
-        desc="Medical software and healthcare apps developed by Dr. Anik Mahmud. Including Med-Dx Rx Android app for diagnosis and prescriptions, and PPD Generator web tool for TB screening.",
+        desc="Medical software and healthcare apps developed by Dr. Anik Mahmud. Including Med-Dx Rx Android app for diagnosis and prescriptions, and Medical Dx Rx web app for medical record management.",
         og_title="Healthcare Apps - Dr. Anik Mahmud",
         og_desc="Medical apps built by Dr. Anik Mahmud for healthcare professionals in Bangladesh."))
     print(f"  ✓ apps/index.html")
