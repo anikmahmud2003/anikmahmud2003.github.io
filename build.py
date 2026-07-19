@@ -51,7 +51,7 @@ def rel(p, depth):
     if depth == 0: return p
     return "../" + p
 
-def page_content(slug, body, depth=0, **kw):
+def page_content(slug, body, depth=0, lang="en", **kw):
     def r(p):
         return rel(p, depth)
     nav_links = "".join(f'        <a href="{r(link["href"])}" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors text-gray-600 hover:text-primary hover:bg-gray-50">{link["label"]}</a>\n' for link in SITE["navLinks"])
@@ -72,12 +72,12 @@ def page_content(slug, body, depth=0, **kw):
                     .replace("__TELEGRAM__", esc(SITE['links']['telegram']))
                     .replace("__YEAR__", str(YEAR)))
     return f"""<!DOCTYPE html>
-<html lang="en">
-<head>{head(slug, depth, **kw)}</head>
+<html lang="{lang}">
+<head>{head(slug, depth, lang=lang, **kw)}</head>
 <body>{nav}<main class="min-h-screen">{body}</main>{footer}</body>
 </html>"""
 
-def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_image=None,
+def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc=None, og_image=None,
          canonical=None, article=None, breadcrumbs=None):
     url = SITE["url"]
     t = title or SITE["title"]
@@ -88,6 +88,10 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
     if oi and not oi.startswith("http"): oi = url + oi
     can = canonical or f"{url}/{slug}" if slug != "index" else url
     img_dim = SITE.get("ogImageWidth", 1200), SITE.get("ogImageHeight", 630)
+
+    # Language-aware locale mapping
+    og_locale = {"bn": "bn_BD", "en": "en_US", "hi": "hi_IN", "ar": "ar_SA"}.get(lang, "en_US")
+    alt_hreflang = {"bn": "bn", "en": "en", "hi": "hi", "ar": "ar"}.get(lang, "en")
 
     # breadcrumb ld+json
     bc_json = ""
@@ -141,15 +145,23 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
                 "@type": "Article",
                 "headline": a["title"],
                 "description": a.get("excerpt") or a.get("abstract") or a.get("summary") or a.get("description", ""),
-                "author": {"@type": "Person", "name": SITE["author"]},
+                "author": {"@type": "Person", "name": SITE["author"], "url": url},
                 "datePublished": fmt_date_iso(a.get("createdAt") or a.get("publishedDate") or a.get("date", "")),
                 "dateModified": fmt_date_iso(a.get("updatedAt") or a.get("createdAt") or ""),
                 "image": f"{url}/static/images/my-image.jpg",
                 "publisher": {"@type": "Person", "name": SITE["author"]},
                 "mainEntityOfPage": can,
+                "inLanguage": a.get("lang", lang),
+                "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": url},
             }
             if a.get("tags"):
                 art["keywords"] = ", ".join(a["tags"])
+            if a.get("articleBody"):
+                art["articleBody"] = a["articleBody"]
+            art["speakable"] = {
+                "@type": "SpeakableSpecification",
+                "cssSelector": ["h1", ".prose h2"]
+            }
             article_json = f"""<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>"""
 
     # website schema with search
@@ -168,12 +180,24 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
     extra_meta = ""
     if article:
         a = article
-        extra_meta += f'\n  <meta property="article:published_time" content="{fmt_date_iso(a.get("createdAt") or a.get("publishedDate") or a.get("date", ""))}" />'
-        extra_meta += f'\n  <meta property="article:modified_time" content="{fmt_date_iso(a.get("updatedAt") or "")}" />'
+        pub_date = fmt_date_iso(a.get("createdAt") or a.get("publishedDate") or a.get("date", ""))
+        mod_date = fmt_date_iso(a.get("updatedAt") or "")
+        extra_meta += f'\n  <meta property="article:published_time" content="{pub_date}" />'
+        if mod_date:
+            extra_meta += f'\n  <meta property="article:modified_time" content="{mod_date}" />'
         extra_meta += f'\n  <meta property="article:author" content="{esc(SITE["author"])}" />'
         if a.get("category"): extra_meta += f'\n  <meta property="article:section" content="{esc(a["category"])}" />'
         for tag in a.get("tags", []):
             extra_meta += f'\n  <meta property="article:tag" content="{esc(tag)}" />'
+        extra_meta += f'\n  <meta property="og:article:published_time" content="{pub_date}" />'
+        if mod_date:
+            extra_meta += f'\n  <meta property="og:article:modified_time" content="{mod_date}" />'
+        extra_meta += f'\n  <meta property="og:article:author" content="{esc(SITE["author"])}" />'
+        if a.get("category"):
+            extra_meta += f'\n  <meta property="og:article:section" content="{esc(a["category"])}" />'
+        word_count = len(a.get("content", "").split()) if a.get("content") else 0
+        if word_count > 0:
+            extra_meta += f'\n  <meta property="og:article:word_count" content="{word_count}" />'
 
     kws = SITE.get("keywords", "")
     if article:
@@ -229,10 +253,10 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   <meta name="geo.position.naogaon" content="24.8047;88.9417" />
   <meta name="ICBM.naogaon" content="24.8047, 88.9417" />
   <link rel="canonical" href="{esc(can)}" />
-  <link rel="alternate" href="{esc(can)}" hreflang="en-us" />
-  <link rel="alternate" href="{esc(can)}" hreflang="en" />
+  <link rel="alternate" href="{esc(can)}" hreflang="{alt_hreflang}" />
+  <link rel="alternate" href="{esc(can)}" hreflang="x-default" />
   <meta property="og:type" content="{'article' if article else 'website'}" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="{og_locale}" />
   <meta property="og:url" content="{esc(can)}" />
   <meta property="og:site_name" content="{esc(SITE['name'])}" />
   <meta property="og:title" content="{esc(ot)}" />
@@ -240,6 +264,7 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   <meta property="og:image" content="{esc(oi)}" />
   <meta property="og:image:width" content="{img_dim[0]}" />
   <meta property="og:image:height" content="{img_dim[1]}" />
+  <meta property="og:image:alt" content="{esc(ot)}" />
   <meta property="profile:first_name" content="Anik" />
   <meta property="profile:last_name" content="Mahmud" />
   <meta property="profile:username" content="anikmahmud2003" />
@@ -249,8 +274,9 @@ def head(slug, depth=0, title=None, desc=None, og_title=None, og_desc=None, og_i
   <meta name="twitter:title" content="{esc(ot)}" />
   <meta name="twitter:description" content="{esc(od)}" />
   <meta name="twitter:image" content="{esc(oi)}" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large" />
+  <meta name="twitter:image:alt" content="{esc(ot)}" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="{esc(SITE['googleVerification'])}" />
   {extra_meta.strip()}
   <script src="https://cdn.tailwindcss.com"></script>
@@ -333,16 +359,16 @@ FOOTER = """<footer class="bg-secondary text-gray-300" style="background-color:#
   </div>
 </footer>"""
 
-def pagify(slug, content, depth=0, **kw):
-    return page_content(slug, content, depth=depth, **kw)
+def pagify(slug, content, depth=0, lang="en", **kw):
+    return page_content(slug, content, depth=depth, lang=lang, **kw)
 
-def gen_clean_url(slug, content, **kw):
+def gen_clean_url(slug, content, lang="en", **kw):
     """Generate both flat .html and directory index.html for clean URL support.
     This makes /about resolve to about/index.html on GitHub Pages."""
-    save(OUTPUT_DIR / f"{slug}.html", pagify(f"{slug}.html", content, depth=0, **kw))
+    save(OUTPUT_DIR / f"{slug}.html", pagify(f"{slug}.html", content, depth=0, lang=lang, **kw))
     dir_path = OUTPUT_DIR / slug
     dir_path.mkdir(parents=True, exist_ok=True)
-    save(dir_path / "index.html", pagify(f"{slug}/index.html", content, depth=1, **kw))
+    save(dir_path / "index.html", pagify(f"{slug}/index.html", content, depth=1, lang=lang, **kw))
 
 # ---- Card helpers ----
 
@@ -656,7 +682,8 @@ def build_site():
         desc = b.get("excerpt", "")
         t = f'{b["title"]} - Dr. Anik Mahmud | Medical Blog'
         bc_blog = [{"name": "Home", "item": SITE["url"]}, {"name": "Blog", "item": f'{SITE["url"]}/blog/index.html'}, {"name": b["title"], "item": f'{SITE["url"]}/blog/{b["slug"]}.html'}]
-        save(blog_dir / f"{b['slug']}.html", pagify(f"blog/{b['slug']}.html", body, depth=1,
+        b_lang = b.get("lang", "en")
+        save(blog_dir / f"{b['slug']}.html", pagify(f"blog/{b['slug']}.html", body, depth=1, lang=b_lang,
             title=t, desc=desc, og_title=b["title"], og_desc=desc,
             breadcrumbs=bc_blog, article=b))
         print(f"  ✓ blog/{b['slug']}.html")
