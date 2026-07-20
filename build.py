@@ -74,7 +74,7 @@ def page_content(slug, body, depth=0, lang="en", **kw):
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>{head(slug, depth, lang=lang, **kw)}</head>
-<body>{nav}<main class="min-h-screen">{body}</main>{footer}</body>
+<body style="overflow-x:hidden">{nav}<main class="min-h-screen" style="overflow-x:hidden">{body}</main>{footer}</body>
 </html>"""
 
 def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc=None, og_image=None,
@@ -300,6 +300,11 @@ def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc
     .animate-fade-in{{animation:fadeIn .5s ease-out forwards}}
     .line-clamp-2{{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
     .line-clamp-3{{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}}
+    .prose{{overflow-wrap:break-word;word-wrap:break-word;min-width:0}}
+    .prose img{{max-width:100%;height:auto}}
+    .prose table{{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
+    .prose pre{{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
+    @media(max-width:640px){{.prose{{padding:0}}.prose h2{{font-size:1.3rem}}.prose h3{{font-size:1.1rem}}.prose p,.prose li{{font-size:0.95rem}}}}
   </style>
   <script type="application/ld+json">{ws}</script>
   <script type="application/ld+json">{schema_person}</script>
