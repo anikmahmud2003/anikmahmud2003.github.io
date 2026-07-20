@@ -1,6 +1,6 @@
-# Dr. Anik Mahmud - Personal Website
+# Anik Mahmud - Personal Website
 
-Fully static, SEO-optimized personal website for Dr. Anik Mahmud, 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura.
+Fully static, SEO-optimized personal website for Anik Mahmud, 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura.
 
 ## Structure
 ```

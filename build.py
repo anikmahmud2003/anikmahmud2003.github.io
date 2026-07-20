@@ -209,20 +209,20 @@ def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc
         "@type": "ImageObject",
         "url": f"{url}/static/images/my-image.jpg",
         "contentUrl": f"{url}/static/images/my-image.jpg",
-        "name": "Dr. Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon",
-        "description": "Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Also serving the Naogaon community.",
+        "name": "Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon",
+        "description": "Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Also serving the Naogaon community.",
         "representativeOfPage": True,
         "thumbnailUrl": f"{url}/static/images/my-image.jpg",
         "width": 1200,
         "height": 1200,
-        "caption": "Dr. Anik Mahmud - Best Medical Student in Bogura & Naogaon, Bangladesh"
+        "caption": "Anik Mahmud - Best Medical Student in Bogura & Naogaon, Bangladesh"
     }, ensure_ascii=False)
 
     # LocalBusiness ld+json for Bogura
     lb_bogura = json.dumps({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "Dr. Anik Mahmud",
+        "name": "Anik Mahmud",
         "description": "Top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura",
         "url": url,
         "image": f"{url}/static/images/my-image.jpg",
@@ -309,7 +309,7 @@ NAVBAR = """<nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-16">
       <div class="flex items-center">
-        <a href="__HOME__" class="text-xl font-bold" style="color:#0f766e;">Dr. Anik Mahmud</a>
+        <a href="__HOME__" class="text-xl font-bold" style="color:#0f766e;">Anik Mahmud</a>
       </div>
       <div class="hidden md:flex items-center space-x-1">
 __NAV_LINKS__      </div>
@@ -482,10 +482,10 @@ def build_site():
     hero = f"""<section class="bg-gradient-to-br from-primary via-primary-dark to-secondary text-white" style="background:linear-gradient(135deg,#0f766e,#0d5e56,#1e293b);">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
     <div class="max-w-3xl">
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Dr. Anik Mahmud</h1>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Anik Mahmud</h1>
       <p class="text-xl md:text-2xl text-primary-light mb-2 font-medium" style="color:#14b8a6;">4th Year MBBS Student</p>
       <p class="text-lg text-gray-200 mb-4">Shaheed Ziaur Rahman Medical College, Bogura & Naogaon</p>
-      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Aspiring doctor passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZRMC), Bogura. Serving the Bogura and Naogaon communities with passion.</p>
+      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Medical student passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZRMC), Bogura. Serving the Bogura and Naogaon communities with passion.</p>
       <div class="flex flex-wrap gap-4">
         <a href="about.html" class="inline-flex items-center px-6 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors">About Me</a>
         <a href="blog/index.html" class="inline-flex items-center px-6 py-3 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">Read My Blog</a>
@@ -501,8 +501,8 @@ def build_site():
     if apps: sections += gen_section("Apps & Projects", "Software applications I have built alongside my medical studies to improve healthcare delivery", apps[:3], card_app, "apps/index.html", bg=True, link_prefix="apps/")
 
     save(OUTPUT_DIR / "index.html", pagify("index", hero + sections,
-        title=f"Dr. Anik Mahmud - Best Doctor in Bogura & Naogaon | MBBS Student SZRMC",
-        desc="Dr. Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Recognized as one of the best medical students in Bangladesh, serving the Bogura and Naogaon communities. Medical blog, healthcare apps, and clinical insights."))
+        title=f"Anik Mahmud - MBBS Student at SZRMC | Medical Blog & Healthcare Apps",
+        desc="Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Recognized as one of the best medical students in Bangladesh, serving the Bogura and Naogaon communities. Medical blog, healthcare apps, and clinical insights."))
     print("  ✓ index.html")
 
     # ── ABOUT ──
@@ -525,10 +525,10 @@ def build_site():
     apps_about = "".join(f'<a href="apps/{esc(a["slug"])}.html" class="border border-gray-200 rounded-xl p-5 hover:shadow-md transition-shadow"><h3 class="font-semibold text-secondary mb-1">{esc(a["title"])}</h3><p class="text-sm text-gray-500">{esc(a.get("description",""))}</p><span class="text-xs text-indigo-600 mt-2 inline-block">{esc(a.get("platform",""))}</span></a>' for a in apps)
 
     about_body = f"""<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <h1 class="text-4xl font-bold text-secondary mb-8">About Dr. Anik Mahmud</h1>
+  <h1 class="text-4xl font-bold text-secondary mb-8">About Anik Mahmud</h1>
   <div class="grid md:grid-cols-3 gap-8 mb-12">
     <div class="md:col-span-1">
-      <div class="rounded-xl overflow-hidden aspect-square">{img_tag("static/images/my-image.jpg", "Dr. Anik Mahmud - Best MBBS Student in Bogura & Naogaon at Shaheed Ziaur Rahman Medical College", "w-full h-full object-cover")}</div>
+      <div class="rounded-xl overflow-hidden aspect-square">{img_tag("static/images/my-image.jpg", "Anik Mahmud - Best MBBS Student in Bogura & Naogaon at Shaheed Ziaur Rahman Medical College", "w-full h-full object-cover")}</div>
       <div class="mt-4 text-center">
         <h2 class="text-xl font-semibold text-secondary">{esc(SITE['author'])}</h2>
         <p class="text-primary font-medium">4th Year MBBS Student</p>
@@ -573,11 +573,11 @@ def build_site():
     </div>
   </section>
 </div>"""
-    bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Dr. Anik Mahmud", "item": f'{SITE["url"]}/about/'}]
-    about_title = "About Dr. Anik Mahmud - Best MBBS Student at SZRMC, Bogura & Naogaon, Bangladesh"
-    about_desc = "Learn about Dr. Anik Mahmud, a top 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh. Serving the Bogura and Naogaon communities."
-    about_og_title = "About Dr. Anik Mahmud - Medical Student & App Developer | Bogura & Naogaon"
-    about_og_desc = "Learn about Dr. Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps."
+    bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Anik Mahmud", "item": f'{SITE["url"]}/about/'}]
+    about_title = "About Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon, Bangladesh"
+    about_desc = "Learn about Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh. Serving the Bogura and Naogaon communities."
+    about_og_title = "About Anik Mahmud - Medical Student & App Developer | Bogura & Naogaon"
+    about_og_desc = "Learn about Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps."
     gen_clean_url("about", about_body,
         title=about_title, desc=about_desc,
         og_title=about_og_title, og_desc=about_og_desc, breadcrumbs=bc_about)
@@ -586,7 +586,7 @@ def build_site():
     # ── CONTACT ──
     contact_body = f"""<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
   <div class="text-center mb-12">
-    <h1 class="text-4xl font-bold text-secondary mb-4">Contact Dr. Anik Mahmud</h1>
+    <h1 class="text-4xl font-bold text-secondary mb-4">Contact Anik Mahmud</h1>
     <p class="text-gray-600 max-w-2xl mx-auto">Have a question about medicine, want to collaborate on a healthcare project, or just want to say hello? Feel free to reach out!</p>
   </div>
   <div class="grid md:grid-cols-2 gap-12">
@@ -614,7 +614,7 @@ def build_site():
     <div>
       <h2 class="text-2xl font-semibold text-secondary mb-6">Send a Message</h2>
       <form action="https://formsubmit.co/{esc(SITE['email'])}" method="POST" class="space-y-4">
-        <input type="hidden" name="_subject" value="Contact from Dr. Anik Mahmud Website" />
+        <input type="hidden" name="_subject" value="Contact from Anik Mahmud Website" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_next" value="{esc(SITE['url'])}/contact.html?success=true" />
         <div><label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label><input type="text" name="name" id="name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your name" /></div>
@@ -625,24 +625,24 @@ def build_site():
     </div>
   </div>
 </div>"""
-    bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Dr. Anik Mahmud", "item": f'{SITE["url"]}/contact/'}]
+    bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Anik Mahmud", "item": f'{SITE["url"]}/contact/'}]
     gen_clean_url("contact", contact_body,
-        title=f"Contact Dr. Anik Mahmud - Best Medical Student Bogura & Naogaon Bangladesh",
-        desc="Contact Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Reach out for collaboration on healthcare projects, medical apps, or any inquiries.",
-        og_title="Contact Dr. Anik Mahmud",
-        og_desc="Get in touch with Dr. Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact)
+        title=f"Contact Anik Mahmud - Medical Student SZRMC | Bogura & Naogaon Bangladesh",
+        desc="Contact Anik Mahmud, a MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Reach out for collaboration on healthcare projects, medical apps, or any inquiries.",
+        og_title="Contact Anik Mahmud",
+        og_desc="Get in touch with Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact)
     print("  ✓ contact.html & contact/index.html")
 
     # ── 404 ──
     save(OUTPUT_DIR / "404.html", pagify("404.html",
         """<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
   <h1 class="text-6xl font-bold text-secondary mb-4">404</h1>
-  <p class="text-xl text-gray-600 mb-8">Page not found - Dr. Anik Mahmud</p>
-  <p class="text-gray-500 mb-8">Looking for the best doctor in Bogura or Naogaon? Visit the homepage to learn about Dr. Anik Mahmud.</p>
+  <p class="text-xl text-gray-600 mb-8">Page not found - Anik Mahmud</p>
+  <p class="text-gray-500 mb-8">Looking for Anik Mahmud? Visit the homepage to learn more about Anik Mahmud, MBBS student at SZRMC.</p>
   <a href="index.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Go Home</a>
 </div>""",
-        title="404 Not Found - Dr. Anik Mahmud | Best MBBS Student Bogura & Naogaon",
-        desc="Page not found. Visit Dr. Anik Mahmud, a top MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights. Serving Bogura and Naogaon."))
+        title="404 Not Found - Anik Mahmud | MBBS Student at SZRMC, Bogura & Naogaon",
+        desc="Page not found. Visit Anik Mahmud, a MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights. Serving Bogura and Naogaon."))
     print("  ✓ 404.html")
 
     # ── BLOG ──
@@ -656,10 +656,10 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{blog_list}</div>
 </div>""", depth=1,
-        title=f"Medical Blog - Dr. Anik Mahmud | Best Medical Student Bogura",
-        desc="Read the medical blog by Dr. Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Insights on healthcare technology, medical apps, and clinical experiences in Bangladesh.",
-        og_title="Medical Blog by Dr. Anik Mahmud",
-        og_desc="Medical insights from Dr. Anik Mahmud, MBBS student at SZRMC, Bogura."))
+        title=f"Medical Blog - Anik Mahmud | SZRMC Medical Student Bogura",
+        desc="Read the medical blog by Anik Mahmud, a MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Insights on healthcare technology, medical apps, and clinical experiences in Bangladesh.",
+        og_title="Medical Blog by Anik Mahmud",
+        og_desc="Medical insights from Anik Mahmud, MBBS student at SZRMC, Bogura."))
     print(f"  ✓ blog/index.html")
 
     for b in blogs:
@@ -680,7 +680,7 @@ def build_site():
   </div>
 </article>"""
         desc = b.get("excerpt", "")
-        t = f'{b["title"]} - Dr. Anik Mahmud | Medical Blog'
+        t = f'{b["title"]} - Anik Mahmud | Medical Blog'
         bc_blog = [{"name": "Home", "item": SITE["url"]}, {"name": "Blog", "item": f'{SITE["url"]}/blog/index.html'}, {"name": b["title"], "item": f'{SITE["url"]}/blog/{b["slug"]}.html'}]
         b_lang = b.get("lang", "en")
         save(blog_dir / f"{b['slug']}.html", pagify(f"blog/{b['slug']}.html", body, depth=1, lang=b_lang,
@@ -699,9 +699,9 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{res_list}</div>
 </div>""", depth=1,
-        title=f"Research & Publications - Dr. Anik Mahmud | Medical Research Bangladesh",
+        title=f"Research & Publications - Anik Mahmud | Medical Research Bangladesh",
         desc="Medical research by Anik Mahmud, MBBS student. Explore articles on tropical diseases in Bangladesh, clinical medicine, and healthcare research.",
-        og_title="Research - Dr. Anik Mahmud",
+        og_title="Research - Anik Mahmud",
         og_desc="Medical research by Anik Mahmud on tropical diseases."))
     print(f"  ✓ research/index.html")
 
@@ -730,7 +730,7 @@ def build_site():
 </article>"""
         desc = r.get("abstract", "")
         save(res_dir / f"{r['slug']}.html", pagify(f"research/{r['slug']}.html", body,
-            title=f'{r["title"]} - Dr. Anik Mahmud | Research', desc=desc, depth=1,
+            title=f'{r["title"]} - Anik Mahmud | Research', desc=desc, depth=1,
             og_title=r["title"], og_desc=desc, article=r))
         print(f"  ✓ research/{r['slug']}.html")
 
@@ -745,9 +745,9 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{exp_list}</div>
 </div>""", depth=1,
-        title=f"Clinical Experiences - Dr. Anik Mahmud | MBBS Student at SZRMC",
+        title=f"Clinical Experiences - Anik Mahmud | MBBS Student at SZRMC",
         desc="Clinical experiences of Anik Mahmud during MBBS at Shaheed Ziaur Rahman Medical College. Stories from hospital rotations and medical training in Bogura, Bangladesh.",
-        og_title="Clinical Experiences - Dr. Anik Mahmud",
+        og_title="Clinical Experiences - Anik Mahmud",
         og_desc="Clinical experiences from an MBBS student at SZRMC."))
     print(f"  ✓ experience/index.html")
 
@@ -774,7 +774,7 @@ def build_site():
 </article>"""
         desc = e.get("summary", "")
         save(exp_dir / f"{e['slug']}.html", pagify(f"experience/{e['slug']}.html", body, depth=1,
-            title=f'{e["title"]} - Dr. Anik Mahmud | Clinical Experience', desc=desc,
+            title=f'{e["title"]} - Anik Mahmud | Clinical Experience', desc=desc,
             og_title=e["title"], og_desc=desc, article=e))
         print(f"  ✓ experience/{e['slug']}.html")
 
@@ -794,10 +794,10 @@ def build_site():
     <a href="../contact.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Let's Work Together</a>
   </div>
 </div>""", depth=1,
-        title=f"Healthcare Apps by Dr. Anik Mahmud - Medical Software Bangladesh",
-        desc="Medical software and healthcare apps developed by Dr. Anik Mahmud. Including Med-Dx Rx Android app for diagnosis and prescriptions, and Medical Dx Rx web app for medical record management.",
-        og_title="Healthcare Apps - Dr. Anik Mahmud",
-        og_desc="Medical apps built by Dr. Anik Mahmud for healthcare professionals in Bangladesh."))
+        title=f"Healthcare Apps by Anik Mahmud - Medical Software Bangladesh",
+        desc="Medical software and healthcare apps developed by Anik Mahmud. Including Med-Dx Rx Android app for diagnosis and prescriptions, and Medical Dx Rx web app for medical record management.",
+        og_title="Healthcare Apps - Anik Mahmud",
+        og_desc="Medical apps built by Anik Mahmud for healthcare professionals in Bangladesh."))
     print(f"  ✓ apps/index.html")
 
     for a in apps:
@@ -822,7 +822,7 @@ def build_site():
         desc = a.get("description", "")
         bc = [{"name": "Home", "item": SITE["url"]}, {"name": "Apps", "item": f'{SITE["url"]}/apps/index.html'}, {"name": a["title"], "item": f'{SITE["url"]}/apps/{a["slug"]}.html'}]
         save(apps_dir / f"{a['slug']}.html", pagify(f"apps/{a['slug']}.html", body, depth=1,
-            title=f'{a["title"]} - Dr. Anik Mahmud | Healthcare App', desc=desc,
+            title=f'{a["title"]} - Anik Mahmud | Healthcare App', desc=desc,
             og_title=a["title"], og_desc=desc, breadcrumbs=bc, article=a))
         print(f"  ✓ apps/{a['slug']}.html")
 
