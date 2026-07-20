@@ -71,7 +71,7 @@
   <meta property="og:article:modified_time" content="2026-07-21" />
   <meta property="og:article:author" content="Anik Mahmud" />
   <meta property="og:article:section" content="Health" />
-  <meta property="og:article:word_count" content="604" />
+  <meta property="og:article:word_count" content="1603" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config={theme:{extend:{colors:{primary:{DEFAULT:'#0f766e',dark:'#0d5e56',light:'#14b8a6'},secondary:'#1e293b',accent:'#f59e0b'}}}}</script>
   <style>
@@ -136,110 +136,480 @@
     <h1 class="text-3xl md:text-4xl font-bold text-secondary leading-tight">LDL কি আসলেই &quot;Bad Cholesterol&quot;? নাকি সবচেয়ে ভুল বোঝা এক নায়ক?</h1>
     <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#LDL</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#HDL</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#cholesterol</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#bad cholesterol</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#heart disease</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#cardiology</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#atherosclerosis</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#lipid profile</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#cardiovascular health</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#health myths</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#medical facts</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#Bangladesh</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#Anik Mahmud</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#SZMC</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#Bogura</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#Naogaon</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#কোলেস্টেরল</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#এলডিএল</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#হৃদরোগ</span><span class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded">#স্বাস্থ্য</span></div>
   </header>
-  <div class="prose max-w-none"><blockquote><p>এই লেখাটি শিক্ষামূলক উদ্দেশ্যে লেখা। এটি কোনো ব্যক্তিগত চিকিৎসা পরামর্শের বিকল্প নয়। হৃদরোগ, উচ্চ কোলেস্টেরল বা অন্য কোনো শারীরিক সমস্যা থাকলে অবশ্যই একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</p></blockquote>
+  <div class="prose max-w-none"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap');
+.ldl-blog *{font-family:'Noto Sans Bengali',sans-serif;box-sizing:border-box}
+.ldl-blog{overflow:hidden;position:relative}
+.ldl-hero{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#0a0a2e 0%,#1a1a4e 30%,#0d3b66 60%,#14919b 100%);border-radius:24px;margin:-2rem -1rem 2rem;overflow:hidden;padding:3rem 1.5rem}
+.ldl-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(20,145,155,0.3),transparent 50%),radial-gradient(circle at 80% 20%,rgba(100,200,255,0.2),transparent 40%),radial-gradient(circle at 50% 80%,rgba(155,89,182,0.2),transparent 40%);animation:heroGlow 8s ease-in-out infinite alternate}
+@keyframes heroGlow{0%{opacity:0.6;transform:scale(1)}100%{opacity:1;transform:scale(1.1)}}
+.ldl-hero .particles{position:absolute;inset:0;overflow:hidden}
+.ldl-hero .particle{position:absolute;width:4px;height:4px;background:rgba(255,255,255,0.6);border-radius:50%;animation:particleFloat linear infinite}
+@keyframes particleFloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.ldl-hero h1{position:relative;z-index:2;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;text-shadow:0 0 40px rgba(20,145,155,0.5);animation:titlePulse 3s ease-in-out infinite}
+@keyframes titlePulse{0%,100%{text-shadow:0 0 40px rgba(20,145,155,0.5)}50%{text-shadow:0 0 80px rgba(20,145,155,0.8),0 0 120px rgba(100,200,255,0.3)}}
+.ldl-hero .subtitle{position:relative;z-index:2;font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.85);margin-top:1rem;animation:fadeSlideUp 1s 0.5s both}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.ldl-hero .badge{position:relative;z-index:2;display:inline-block;background:linear-gradient(135deg,#14919b,#0d5e56);color:#fff;padding:0.5rem 1.5rem;border-radius:50px;font-size:0.85rem;font-weight:600;margin-top:1.5rem;animation:fadeSlideUp 1s 0.8s both,glowBadge 2s 1.8s ease-in-out infinite}
+@keyframes glowBadge{0%,100%{box-shadow:0 0 20px rgba(20,145,155,0.4)}50%{box-shadow:0 0 40px rgba(20,145,155,0.8)}}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateX(0) rotateY(0)}25%{transform:translateY(-15px) rotateX(5deg) rotateY(5deg)}50%{transform:translateY(-5px) rotateX(-3deg) rotateY(-3deg)}75%{transform:translateY(-20px) rotateX(3deg) rotateY(-5deg)}}
+.ldl-section{opacity:0;transform:translateY(60px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);margin:3rem 0}
+.ldl-section.visible{opacity:1;transform:translateY(0)}
+.ldl-card-3d{background:linear-gradient(145deg,#ffffff,#f8fffe);border:1px solid rgba(20,145,155,0.15);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transform-style:preserve-3d;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);cursor:default}
+.ldl-card-3d::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(20,145,155,0.1),transparent,rgba(100,200,255,0.1),transparent);animation:cardShine 6s linear infinite;opacity:0;transition:opacity 0.4s}
+.ldl-card-3d:hover::before{opacity:1}
+@keyframes cardShine{100%{transform:rotate(360deg)}}
+.ldl-card-3d:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);box-shadow:0 25px 60px rgba(20,145,155,0.15),0 0 0 1px rgba(20,145,155,0.1)}
+.ldl-card-3d .icon-float{font-size:3rem;display:block;margin-bottom:1rem;animation:float3d 4s ease-in-out infinite}
+@keyframes pulse-ring{0%{transform:scale(0.8);opacity:1}100%{transform:scale(2.5);opacity:0}}
+.truck-anim{position:relative;width:120px;height:80px;margin:2rem auto}
+.truck-body{position:absolute;bottom:10px;left:10px;width:70px;height:40px;background:linear-gradient(135deg,#14919b,#0d5e56);border-radius:8px 8px 4px 4px;animation:truckBounce 1s ease-in-out infinite}
+@keyframes truckBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.truck-cabin{position:absolute;bottom:10px;left:0;width:25px;height:30px;background:#0d5e56;border-radius:6px 6px 2px 2px}
+.truck-wheel{position:absolute;bottom:4px;width:16px;height:16px;background:#1e293b;border-radius:50%;border:3px solid #64748b;animation:wheelSpin 0.5s linear infinite}
+@keyframes wheelSpin{100%{transform:rotate(360deg)}}
+.truck-wheel.w1{left:18px}.truck-wheel.w2{left:55px}
+.truck-cargo{position:absolute;bottom:14px;left:80px;width:30px;height:30px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;font-weight:700;animation:cargoPulse 2s ease-in-out infinite}
+@keyframes cargoPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(245,158,11,0)}50%{transform:scale(1.1);box-shadow:0 0 20px rgba(245,158,11,0.4)}}
+.artery-visual{position:relative;height:60px;background:linear-gradient(90deg,#fee2e2,#fecaca,#fee2e2);border-radius:30px;margin:2rem 0;overflow:hidden}
+.artery-visual::after{content:'';position:absolute;top:50%;left:0;width:100%;height:4px;background:linear-gradient(90deg,transparent,#dc2626,#dc2626,transparent);transform:translateY(-50%);animation:arteryPulse 2s ease-in-out infinite}
+@keyframes arteryPulse{0%,100%{opacity:0.3;height:4px}50%{opacity:1;height:8px}}
+.plaque-build{position:absolute;top:50%;right:20%;width:40px;height:20px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:10px;transform:translateY(-50%);animation:plaqueGrow 3s ease-in-out infinite}
+@keyframes plaqueGrow{0%,100%{width:40px;opacity:0.6}50%{width:60px;opacity:1}}
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+@media(max-width:640px){.comparison-grid{grid-template-columns:1fr}}
+.compare-card{padding:2rem;border-radius:20px;text-align:center;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.compare-card:hover{transform:scale(1.03)}
+.compare-card.ldl{background:linear-gradient(145deg,#1e3a5f,#0d2847);color:#fff}
+.compare-card.hdl{background:linear-gradient(145deg,#065f46,#047857);color:#fff}
+.compare-card .emoji-big{font-size:4rem;display:block;margin-bottom:1rem;animation:float3d 3s ease-in-out infinite}
+.compare-card .label{font-size:2rem;font-weight:800;letter-spacing:2px}
+.compare-card .role{font-size:1rem;opacity:0.85;margin-top:0.5rem}
+.compare-card .tagline{margin-top:1rem;padding:0.5rem 1rem;background:rgba(255,255,255,0.15);border-radius:50px;font-size:0.85rem;display:inline-block}
+@keyframes countUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+@media(max-width:640px){.stat-grid{grid-template-columns:1fr}}
+.stat-item{text-align:center;padding:1.5rem 1rem;background:linear-gradient(145deg,#f0fdfa,#ecfdf5);border-radius:16px;border:1px solid rgba(20,145,155,0.1);transition:all 0.3s}
+.stat-item:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(20,145,155,0.1)}
+.stat-num{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#0f766e,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.85rem;color:#6b7280;margin-top:0.5rem}
+.myth-card{background:linear-gradient(145deg,#fef2f2,#fff1f2);border:2px solid #fecaca;border-radius:20px;padding:2rem;margin:1.5rem 0;position:relative;overflow:hidden}
+.myth-card::before{content:'✕';position:absolute;top:-10px;right:-10px;font-size:8rem;color:rgba(220,38,38,0.08);font-weight:900}
+.myth-card .verdict{display:inline-block;background:#dc2626;color:#fff;padding:0.3rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:700;margin-top:1rem}
+.truth-card{background:linear-gradient(145deg,#f0fdf4,#ecfdf5);border:2px solid #bbf7d0;border-radius:20px;padding:2rem;margin:1.5rem 0;position:relative;overflow:hidden}
+.truth-card::before{content:'✓';position:absolute;top:-10px;right:-10px;font-size:8rem;color:rgba(34,197,94,0.08);font-weight:900}
+.truth-card .verdict{display:inline-block;background:#16a34a;color:#fff;padding:0.3rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:700;margin-top:1rem}
+.scroll-progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#14919b,#0d5e56,#f59e0b);z-index:9999;width:0%;transition:width 0.1s}
+.typewriter{overflow:hidden;border-right:3px solid #14919b;white-space:nowrap;animation:typing 3s steps(40,end),blink 0.75s step-end infinite}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+.fun-fact{background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:1.5rem;margin:2rem 0;border-left:5px solid #f59e0b;position:relative}
+.fun-fact::before{content:'💡';position:absolute;top:-12px;left:-12px;font-size:2rem;animation:float3d 2s ease-in-out infinite}
+.danger-meter{position:relative;height:30px;background:#e5e7eb;border-radius:15px;overflow:hidden;margin:1rem 0}
+.danger-fill{height:100%;border-radius:15px;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);animation:meterFill 2s ease-out forwards;transform-origin:left}
+@keyframes meterFill{from{width:0}to{width:var(--fill)}}
+.cta-box{background:linear-gradient(135deg,#0f766e,#0d5e56,#1e293b);border-radius:24px;padding:3rem;text-align:center;color:#fff;margin:3rem 0;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,0.1),transparent 50%)}
+.cta-box h3{font-size:1.8rem;font-weight:800;margin-bottom:1rem;position:relative}
+.cta-box p{opacity:0.9;position:relative;margin-bottom:1.5rem}
+.cta-btn{display:inline-block;background:#fff;color:#0f766e;padding:0.8rem 2rem;border-radius:50px;font-weight:700;text-decoration:none;transition:all 0.3s;position:relative}
+.cta-btn:hover{transform:scale(1.05);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.floating-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:hidden}
+.shape{position:absolute;border-radius:50%;opacity:0.03;animation:shapeFloat linear infinite}
+@keyframes shapeFloat{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100vh) rotate(720deg)}}
+.timeline-item{position:relative;padding-left:3rem;margin:2rem 0}
+.timeline-item::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,#14919b,transparent)}
+.timeline-item::after{content:'';position:absolute;left:0;top:4px;width:20px;height:20px;background:linear-gradient(135deg,#14919b,#0d5e56);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px #14919b}
+.glow-text{animation:glowText 3s ease-in-out infinite}
+@keyframes glowText{0%,100%{text-shadow:0 0 5px rgba(20,145,155,0.3)}50%{text-shadow:0 0 20px rgba(20,145,155,0.6),0 0 40px rgba(20,145,155,0.3)}}
+.pulse-dot{display:inline-block;width:12px;height:12px;background:#ef4444;border-radius:50%;margin-right:8px;animation:pulseDot 1.5s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)}50%{box-shadow:0 0 0 10px rgba(239,68,68,0)}}
+.green-dot{display:inline-block;width:12px;height:12px;background:#22c55e;border-radius:50%;margin-right:8px;animation:pulseDotGreen 1.5s ease-in-out infinite}
+@keyframes pulseDotGreen{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}50%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+</style>
 
-<h2>LDL "Bad Cholesterol" — এই কথাটি কতটা সত্য?</h2>
-<p><strong>"LDL খারাপ, HDL ভালো"</strong> — এই কথাটি আমরা প্রায় সবাই শুনেছি। কিন্তু মজার ব্যাপার হলো, <strong>LDL না থাকলে আপনি আজ যে মানুষ, সেটাই হতে পারতেন না!</strong></p>
-<p>হ্যাঁ, ঠিকই পড়েছেন।</p>
-<p>ছেলে ছেলে হতো না, মেয়ে মেয়ে হতো না, শরীরে Vitamin D ঠিকমতো তৈরি হতো না, এমনকি আমাদের প্রতিটি কোষও স্বাভাবিকভাবে কাজ করতে পারত না।</p>
-<p>তাহলে প্রশ্ন হলো — <strong>LDL কি সত্যিই "Bad Cholesterol"?</strong></p>
-<p>উত্তর হলো — <strong>না। LDL খারাপ নয়; অতিরিক্ত LDL-ই সমস্যার কারণ।</strong></p>
+<div class="ldl-blog">
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="ldlScrollProgress"></div>
 
-<h2>চলুন একটা গাড়ির উদাহরণ দিয়ে বুঝি</h2>
-<p>ভাবুন, আপনার শরীরটা একটা বিশাল শহর।</p>
-<p>এই শহরের প্রতিটি বাড়ি (অর্থাৎ প্রতিটি কোষ) নির্মাণসামগ্রী চায়।</p>
-<p>সেই নির্মাণসামগ্রীগুলোর একটি হলো <strong>Cholesterol</strong>।</p>
-<p>এখন প্রশ্ন হলো — এই Cholesterol এক জায়গা থেকে আরেক জায়গায় যাবে কীভাবে?</p>
-<p>এখানেই আসে <strong>LDL।</strong></p>
-<p>LDL হলো এক ধরনের <strong>ডেলিভারি ট্রাক</strong>।</p>
-<p>এটি লিভার থেকে Cholesterol নিয়ে শরীরের বিভিন্ন কোষে পৌঁছে দেয়।</p>
-<p>অন্যদিকে, <strong>HDL হলো শহরের পরিষ্কার-পরিচ্ছন্নতার ট্রাক।</strong></p>
-<p>যেখানে অতিরিক্ত Cholesterol জমে থাকে, HDL সেটি সংগ্রহ করে আবার লিভারে ফিরিয়ে নিয়ে যায়। এই প্রক্রিয়াকে বলা হয় <strong>Reverse Cholesterol Transport</strong>।</p>
-<p>অর্থাৎ —</p>
-<ul>
-<li><strong>LDL = ডেলিভারি ট্রাক</strong></li>
-<li><strong>HDL = ক্লিনিং ও রিসাইক্লিং ট্রাক</strong></li>
-</ul>
-<p>দুজনেরই কাজ দরকার।</p>
+<!-- Floating Background Shapes -->
+<div class="floating-shapes">
+  <div class="shape" style="width:300px;height:300px;background:#14919b;left:10%;animation-duration:25s;animation-delay:0s"></div>
+  <div class="shape" style="width:200px;height:200px;background:#f59e0b;left:60%;animation-duration:30s;animation-delay:5s"></div>
+  <div class="shape" style="width:150px;height:150px;background:#8b5cf6;left:80%;animation-duration:20s;animation-delay:10s"></div>
+  <div class="shape" style="width:250px;height:250px;background:#ec4899;left:30%;animation-duration:35s;animation-delay:3s"></div>
+</div>
 
-<h2>LDL আমাদের জন্য এত গুরুত্বপূর্ণ কেন?</h2>
-<p>অনেকে ভাবেন Cholesterol মানেই ক্ষতিকর।</p>
-<p>আসলে Cholesterol ছাড়া জীবনই সম্ভব নয়।</p>
-<p>LDL যে Cholesterol বহন করে, সেটি ব্যবহার হয় —</p>
-<ul>
-<li>প্রতিটি কোষের Cell Membrane তৈরিতে</li>
-<li>Testosterone তৈরিতে</li>
-<li>Estrogen ও Progesterone তৈরিতে</li>
-<li>Cortisol তৈরিতে</li>
-<li>Vitamin D তৈরিতে</li>
-<li>Bile Acid তৈরিতে, যা চর্বি হজমে সাহায্য করে</li>
-</ul>
-<p>অর্থাৎ —</p>
-<p><strong>LDL না থাকলে একজন ছেলে স্বাভাবিকভাবে Testosterone তৈরি করতে পারত না।</strong></p>
-<p><strong>একজন মেয়ে Estrogen ও Progesterone যথেষ্ট পরিমাণে তৈরি করতে পারত না।</strong></p>
-<p>তাই মজা করে বলা যায় —</p>
-<p><strong>"LDL না থাকলে ছেলে ছেলে থাকত না, মেয়েও মেয়ে থাকত না!"</strong></p>
-<p>অবশ্যই এটি একটি সহজ করে বোঝানোর কথা; বাস্তবে বিষয়টি আরও জটিল, তবে LDL-এর গুরুত্ব বোঝাতে এটি কার্যকর।</p>
+<!-- Hero Section -->
+<div class="ldl-hero">
+  <div class="particles" id="ldlParticles"></div>
+  <div style="position:relative;z-index:2">
+    <span style="font-size:4rem;display:block;margin-bottom:1rem;animation:float3d 3s ease-in-out infinite">🫀</span>
+    <h1>LDL কি আসলেই "Bad Cholesterol"?</h1>
+    <p class="subtitle">নাকি সবচেয়ে ভুল বোঝা এক নায়ক?</p>
+    <span class="badge">🔬 বিজ্ঞানভিত্তিক বিশ্লেষণ • শিক্ষামূলক</span>
+  </div>
+</div>
 
-<h2>তাহলে LDL-কে "Bad Cholesterol" বলা হয় কেন?</h2>
-<p>সমস্যা LDL-এর অস্তিত্ব নয়।</p>
-<p>সমস্যা শুরু হয় যখন —</p>
-<ul>
-<li>LDL-এর পরিমাণ দীর্ঘদিন বেশি থাকে,</li>
-<li>এটি ধমনীর দেয়ালে প্রবেশ করে,</li>
-<li>Oxidation হয়,</li>
-<li>প্রদাহ সৃষ্টি করে,</li>
-<li>এবং ধীরে ধীরে Plaque তৈরি করে।</li>
-</ul>
-<p>এটিই <strong>Atherosclerosis</strong>।</p>
-<p>বছরের পর বছর ধরে এই Plaque বড় হতে থাকে।</p>
-<p>একসময় Plaque ফেটে গেলে সেখানে Blood Clot তৈরি হতে পারে।</p>
-<p>ফলাফল হতে পারে —</p>
-<ul>
-<li>হার্ট অ্যাটাক</li>
-<li>স্ট্রোক</li>
-<li>Peripheral Artery Disease</li>
-</ul>
-<p>এ কারণেই LDL-কে সাধারণভাবে "Bad Cholesterol" বলা হয়।</p>
+<!-- Disclaimer -->
+<div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:1.5rem;margin:2rem 0;border-left:5px solid #f59e0b;position:relative;overflow:hidden">
+  <div style="display:flex;align-items:start;gap:1rem">
+    <span style="font-size:2rem;flex-shrink:0">⚠️</span>
+    <div>
+      <p style="font-weight:700;color:#92400e;margin-bottom:0.3rem">দায়মুক্তি (Disclaimer)</p>
+      <p style="font-size:0.9rem;color:#a16207;margin:0">এই লেখাটি শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে লেখা। এটি কোনো ব্যক্তিগত চিকিৎসা পরামর্শের বিকল্প নয়। হৃদরোগ, উচ্চ কোলেস্টেরল বা অন্য কোনো শারীরিক সমস্যা থাকলে অবশ্যই একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</p>
+    </div>
+  </div>
+</div>
 
-<h2>সব LDL কি সমান?</h2>
-<p>না।</p>
-<p>বর্তমান গবেষণায় দেখা গেছে —</p>
-<h3>Small Dense LDL</h3>
-<ul>
-<li>সহজে ধমনীর দেয়ালে ঢুকে যায়</li>
-<li>সহজে Oxidized হয়</li>
-<li>হৃদরোগের ঝুঁকি বেশি বাড়ায়</li>
-</ul>
-<h3>Large Buoyant LDL</h3>
-<ul>
-li>তুলনামূলক কম ক্ষতিকর</li>
-<li>Oxidation হওয়ার সম্ভাবনা কম</li>
-</ul>
+<!-- Intro Question Section -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d" style="text-align:center;padding:3rem 2rem">
+    <span class="icon-float">🤔</span>
+    <h2 style="font-size:1.8rem;font-weight:800;color:#0f766e;margin-bottom:1rem">"LDL খারাপ, HDL ভালো" — এই কথাটি কতটা সত্য?</h2>
+    <p style="font-size:1.1rem;color:#374151;line-height:1.8;max-width:700px;margin:0 auto">
+      কিন্তু মজার ব্যাপার হলো, <strong style="color:#0f766e;font-size:1.2rem">LDL না থাকলে আপনি আজ যে মানুষ, সেটাই হতে পারতেন না!</strong>
+    </p>
+    <div style="margin-top:2rem">
+      <span style="display:inline-block;background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;padding:0.6rem 2rem;border-radius:50px;font-weight:700;font-size:1.1rem;animation:glowBadge 2s ease-in-out infinite">
+        উত্তর — না! LDL খারাপ নয়
+      </span>
+    </div>
+  </div>
+</div>
 
-<h2>HDL যত বেশি, তত ভালো?</h2>
-<p>HDL সাধারণত সুরক্ষামূলক ভূমিকা পালন করে।</p>
-<p>তবে শুধুমাত্র HDL বেশি থাকলেই যে হৃদরোগ হবে না — এমন নিশ্চয়তা নেই।</p>
-<p>সবচেয়ে গুরুত্বপূর্ণ বিষয় হলো <strong>পুরো Lipid Profile, জীবনযাপন এবং ব্যক্তির সামগ্রিক Cardiovascular Risk।</strong></p>
+<!-- Shocking Facts -->
+<div class="ldl-section" data-animate>
+  <div style="text-align:center;margin-bottom:2rem">
+    <h2 style="font-size:1.6rem;font-weight:800;color:#0f766e">শুধু LDL না থাকলে কী হতো?</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-item">
+      <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem">👦</span>
+      <div class="stat-num" data-count="0">—</div>
+      <div class="stat-label">ছেলে ছেলে হতো না<br><small style="color:#0f766e">Testosterone তৈরি হতো না</small></div>
+    </div>
+    <div class="stat-item">
+      <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem">👧</span>
+      <div class="stat-num" data-count="0">—</div>
+      <div class="stat-label">মেয়ে মেয়ে হতো না<br><small style="color:#0f766e">Estrogen তৈরি হতো না</small></div>
+    </div>
+    <div class="stat-item">
+      <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem">🦴</span>
+      <div class="stat-num" data-count="0">—</div>
+      <div class="stat-label">Vitamin D তৈরি হতো না<br><small style="color:#0f766e">কোষও কাজ করত না</small></div>
+    </div>
+  </div>
+  <div class="fun-fact" style="margin-top:2rem">
+    <strong style="color:#92400e">মজার তথ্য:</strong> <span style="color:#78350f">LDL না থাকলে ছেলে ছেলে থাকত না, মেয়েও মেয়ে থাকত না! এটি সহজ করে বোঝানোর কথা; বাস্তবে বিষয়টি আরও জটিল, তবে LDL-এর গুরুত্ব বোঝাতে এটি কার্যকর।</span>
+  </div>
+</div>
 
-<h2>LDL কীভাবে নিয়ন্ত্রণে রাখবেন?</h2>
-<ul>
-<li>নিয়মিত ব্যায়াম করুন।</li>
-<li>ধূমপান ছেড়ে দিন।</li>
-<li>ওজন নিয়ন্ত্রণে রাখুন।</li>
-<li>Trans Fat ও অতিরিক্ত Saturated Fat কম খান।</li>
-<li>বেশি করে শাকসবজি, ফল, ওটস, ডাল ও মাছ খান।</li>
-<li>প্রয়োজনে চিকিৎসকের পরামর্শ অনুযায়ী Statin বা অন্যান্য ওষুধ গ্রহণ করুন।</li>
-</ul>
+<!-- Delivery Truck Analogy -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d">
+    <h2 style="font-size:1.6rem;font-weight:800;color:#0f766e;margin-bottom:1.5rem;text-align:center">🚚 চলুন গাড়ির উদাহরণ দিয়ে বুঝি</h2>
+    
+    <p style="text-align:center;color:#374151;margin-bottom:2rem;font-size:1.05rem">
+      ভাবুন, আপনার শরীরটা একটা <strong style="color:#0f766e">বিশাল শহর</strong>। এই শহরের প্রতিটি বাড়ি (কোষ) নির্মাণসামগ্রী চায় — সেটি হলো <strong style="color:#0f766e">Cholesterol</strong>।
+    </p>
 
-<h2>শেষ কথা</h2>
-<p>LDL কোনো "ভিলেন" নয়।</p>
-<p>বরং এটি শরীরের সবচেয়ে গুরুত্বপূর্ণ পরিবহন ব্যবস্থাগুলোর একটি।</p>
-<p>সমস্যা ট্রাকে নয় — সমস্যা তখনই, যখন <strong>রাস্তায় ট্রাক এত বেশি হয়ে যায় যে জ্যাম লেগে যায় এবং দুর্ঘটনা শুরু হয়।</strong></p>
-<p>একইভাবে, <strong>স্বাভাবিক মাত্রার LDL আমাদের বাঁচিয়ে রাখে, আর অতিরিক্ত LDL আমাদের ধমনীগুলোকে ধীরে ধীরে ক্ষতিগ্রস্ত করতে পারে।</strong></p>
-<p>তাই LDL-কে অকারণে ভয় পাওয়ার দরকার নেই — বরং <strong>এটিকে সঠিক মাত্রায় রাখা</strong> — হলো সুস্থ হৃদয়ের চাবিকাঠি।</p>
+    <!-- Animated Truck -->
+    <div style="background:linear-gradient(135deg,#f0fdfa,#ecfdf5);border-radius:16px;padding:2rem;margin:1.5rem 0;position:relative;overflow:hidden;min-height:140px">
+      <div class="truck-anim">
+        <div class="truck-cabin"></div>
+        <div class="truck-body"></div>
+        <div class="truck-wheel w1"></div>
+        <div class="truck-wheel w2"></div>
+        <div class="truck-cargo">C</div>
+      </div>
+      <p style="text-align:center;font-weight:700;color:#0f766e;margin-top:1rem;font-size:1.1rem">
+        LDL = ডেলিভারি ট্রাক 🚛
+      </p>
+      <p style="text-align:center;color:#6b7280;font-size:0.9rem">লিভার থেকে Cholesterol নিয়ে শরীরের বিভিন্ন কোষে পৌঁছে দেয়</p>
+    </div>
 
-<blockquote><p><strong>ডিসক্লেইমার:</strong> এই লেখাটি শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে লেখা। ব্যক্তিগত চিকিৎসার জন্য অবশ্যই একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</p></blockquote></div>
+    <!-- HDL Truck -->
+    <div style="background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-radius:16px;padding:2rem;margin:1.5rem 0;text-align:center">
+      <span style="font-size:4rem;display:block;animation:float3d 3s ease-in-out infinite">🧹</span>
+      <p style="font-weight:700;color:#16a34a;font-size:1.1rem;margin-top:1rem">
+        HDL = ক্লিনিং ও রিসাইক্লিং ট্রাক
+      </p>
+      <p style="color:#6b7280;font-size:0.9rem">অতিরিক্ত Cholesterol সংগ্রহ করে লিভারে ফিরিয়ে নিয়ে যায় (Reverse Cholesterol Transport)</p>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem">
+      <span style="display:inline-block;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:0.8rem 2rem;border-radius:50px;font-weight:700;font-size:1rem">
+        দুজনেরই কাজ দরকার! 🤝
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Importance of LDL -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d">
+    <h2 style="font-size:1.6rem;font-weight:800;color:#0f766e;margin-bottom:1.5rem;text-align:center">
+      <span class="glow-text">⚡ LDL আমাদের জন্য এত গুরুত্বপূর্ণ কেন?</span>
+    </h2>
+    
+    <p style="text-align:center;color:#374151;margin-bottom:2rem;font-size:1.05rem">
+      Cholesterol ছাড়া জীবনই সম্ভব নয়। LDL যে Cholesterol বহন করে, সেটি ব্যবহার হয় —
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem">
+      <div style="background:linear-gradient(145deg,#ede9fe,#f5f3ff);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">🧬</span>
+        <p style="font-weight:700;color:#6d28d9;margin:0.5rem 0 0">Cell Membrane</p>
+        <p style="font-size:0.8rem;color:#7c3aed;margin:0">প্রতিটি কোষের প্রাচীর তৈরি</p>
+      </div>
+      <div style="background:linear-gradient(145deg,#fce7f3,#fdf2f8);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">💪</span>
+        <p style="font-weight:700;color:#be185d;margin:0.5rem 0 0">Testosterone</p>
+        <p style="font-size:0.8rem;color:#db2777;margin:0">পুরুষ হরমোন</p>
+      </div>
+      <div style="background:linear-gradient(145deg,#fce4ec,#fff0f3);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">🌸</span>
+        <p style="font-weight:700;color:#be185d;margin:0.5rem 0 0">Estrogen</p>
+        <p style="font-size:0.8rem;color:#db2777;margin:0">নারী হরমোন</p>
+      </div>
+      <div style="background:linear-gradient(145deg,#fef3c7,#fffbeb);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">☀️</span>
+        <p style="font-weight:700;color:#b45309;margin:0.5rem 0 0">Vitamin D</p>
+        <p style="font-size:0.8rem;color:#d97706;margin:0">হাড় ও রোগ প্রতিরোধ</p>
+      </div>
+      <div style="background:linear-gradient(145deg,#dbeafe,#eff6ff);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">🛡️</span>
+        <p style="font-weight:700;color:#1d4ed8;margin:0.5rem 0 0">Cortisol</p>
+        <p style="font-size:0.8rem;color:#2563eb;margin:0">স্ট্রেস হরমোন</p>
+      </div>
+      <div style="background:linear-gradient(145deg,#d1fae5,#ecfdf5);padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;cursor:default" onmouseover="this.style.transform='translateY(-5px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:2rem;display:block">🫗</span>
+        <p style="font-weight:700;color:#047857;margin:0.5rem 0 0">Bile Acid</p>
+        <p style="font-size:0.8rem;color:#059669;margin:0">চর্বি হজম</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why "Bad" Cholesterol? -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d">
+    <h2 style="font-size:1.6rem;font-weight:800;color:#0f766e;margin-bottom:1.5rem;text-align:center">
+      😈 LDL-কে "Bad Cholesterol" বলা হয় কেন?
+    </h2>
+
+    <p style="color:#374151;margin-bottom:1.5rem;font-size:1.05rem">
+      <strong>সমস্যা LDL-এর অস্তিত্ব নয়।</strong> সমস্যা শুরু হয় যখন —
+    </p>
+
+    <!-- Artery Visualization -->
+    <div style="position:relative;margin:2rem 0">
+      <div class="artery-visual">
+        <div class="plaque-build"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#9ca3af;margin-top:0.5rem">
+        <span>🔴 স্বাভাবিক ধমনী</span>
+        <span>🟡 Plaque জমা</span>
+        <span>⚠️ বিপদ!</span>
+      </div>
+    </div>
+
+    <!-- Timeline of Atherosclerosis -->
+    <div style="margin:2rem 0">
+      <div class="timeline-item">
+        <h3 style="font-weight:700;color:#1e293b;margin:0 0 0.3rem">LDL-এর পরিমাণ দীর্ঘদিন বেশি থাকে</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin:0">রক্তে অতিরিক্ত LDL জমা হতে থাকে</p>
+      </div>
+      <div class="timeline-item">
+        <h3 style="font-weight:700;color:#1e293b;margin:0 0 0.3rem">ধমনীর দেয়ালে প্রবেশ করে</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin:0">LDL ধমনীর ভিতরের স্তরে ঢুকে যায়</p>
+      </div>
+      <div class="timeline-item">
+        <h3 style="font-weight:700;color:#1e293b;margin:0 0 0.3rem">Oxidation হয় ও প্রদাহ সৃষ্টি করে</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin:0">রাসায়নিক পরিবর্তন ঘটে, প্রদাহ শুরু হয়</p>
+      </div>
+      <div class="timeline-item">
+        <h3 style="font-weight:700;color:#dc2626;margin:0 0 0.3rem">Plaque তৈরি হয় (Atherosclerosis)</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin:0">বছরের পর বছর Plaque বড় হতে থাকে</p>
+      </div>
+      <div class="timeline-item">
+        <h3 style="font-weight:700;color:#dc2626;margin:0 0 0.3rem">Plaque ফেটে Blood Clot তৈরি</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin:0">হার্ট অ্যাটাক, স্ট্রোক, Peripheral Artery Disease</p>
+      </div>
+    </div>
+
+    <!-- Danger Meter -->
+    <div style="margin:2rem 0">
+      <p style="font-weight:700;color:#1e293b;margin-bottom:0.5rem">হৃদরোগের ঝুঁকি মাত্রা:</p>
+      <div class="danger-meter">
+        <div class="danger-fill" style="--fill:75%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#9ca3af;margin-top:0.3rem">
+        <span>নিরাপদ</span>
+        <span>সতর্ক</span>
+        <span>বিপজ্জনক</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LDL Comparison -->
+<div class="ldl-section" data-animate>
+  <h2 style="font-size:1.6rem;font-weight:800;color:#0f766e;margin-bottom:1.5rem;text-align:center">সব LDL কি সমান?</h2>
+  <p style="text-align:center;color:#374151;margin-bottom:2rem;font-size:1.1rem"><strong style="color:#dc2626">না!</strong> বর্তমান গবেষণায় দেখা গেছে —</p>
+  
+  <div class="comparison-grid">
+    <div class="compare-card ldl" style="animation-delay:0s">
+      <span class="emoji-big">💣</span>
+      <div class="label">Small Dense LDL</div>
+      <div class="role">বেশি বিপজ্জনক</div>
+      <div class="tagline">সহজে ধমনীতে ঢুকে যায় • সহজে Oxidized হয় • হৃদরোগের ঝুঁকি বেশি</div>
+    </div>
+    <div class="compare-card hdl" style="animation-delay:0.2s">
+      <span class="emoji-big">🛡️</span>
+      <div class="label">Large Buoyant LDL</div>
+      <div class="role">তুলনামূলক কম ক্ষতিকর</div>
+      <div class="tagline">তুলনামূলক কম ক্ষতিকর • Oxidation হওয়ার সম্ভাবনা কম</div>
+    </div>
+  </div>
+</div>
+
+<!-- HDL Section -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d" style="background:linear-gradient(145deg,#f0fdf4,#ecfdf5);border-color:rgba(34,197,94,0.2)">
+    <div style="text-align:center">
+      <span style="font-size:4rem;display:block;animation:float3d 3s ease-in-out infinite">💚</span>
+      <h2 style="font-size:1.6rem;font-weight:800;color:#16a34a;margin:1rem 0">HDL যত বেশি, তত ভালো?</h2>
+    </div>
+    <p style="color:#374151;font-size:1.05rem;line-height:1.8">
+      HDL সাধারণত সুরক্ষামূলক ভূমিকা পালন করে। তবে শুধুমাত্র HDL বেশি থাকলেই যে হৃদরোগ হবে না — এমন নিশ্চয়তা নেই।
+    </p>
+    <div style="background:rgba(34,197,94,0.1);border-radius:12px;padding:1.2rem;margin-top:1.5rem;text-align:center">
+      <p style="font-weight:700;color:#16a34a;margin:0;font-size:1.1rem">
+        সবচেয়ে গুরুত্বপূর্ণ বিষয় হলো পুরো Lipid Profile, জীবনযাপন এবং ব্যক্তির সামগ্রিক Cardiovascular Risk।
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- How to Control LDL -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d" style="background:linear-gradient(145deg,#eff6ff,#dbeafe);border-color:rgba(59,130,246,0.2)">
+    <h2 style="font-size:1.6rem;font-weight:800;color:#1d4ed8;margin-bottom:1.5rem;text-align:center">
+      💊 LDL কীভাবে নিয়ন্ত্রণে রাখবেন?
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem">
+      <div style="display:flex;align-items:start;gap:1rem;padding:1rem;background:rgba(255,255,255,0.7);border-radius:12px;transition:all 0.3s" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:1.5rem;flex-shrink:0">🏃</span>
+        <div>
+          <p style="font-weight:700;color:#1e293b;margin:0">নিয়মিত ব্যায়াম</p>
+          <p style="font-size:0.85rem;color:#6b7280;margin:0.2rem 0 0">সপ্তাহে কমপক্ষে ১৫০ মিনিট মাঝারি তীব্রতার ব্যায়াম</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:start;gap:1rem;padding:1rem;background:rgba(255,255,255,0.7);border-radius:12px;transition:all 0.3s" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:1.5rem;flex-shrink:0">🚭</span>
+        <div>
+          <p style="font-weight:700;color:#1e293b;margin:0">ধূমপান ছেড়ে দিন</p>
+          <p style="font-size:0.85rem;color:#6b7280;margin:0.2rem 0 0">ধূমপান HDL কমায় ও ধমনীর ক্ষতি করে</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:start;gap:1rem;padding:1rem;background:rgba(255,255,255,0.7);border-radius:12px;transition:all 0.3s" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:1.5rem;flex-shrink:0">⚖️</span>
+        <div>
+          <p style="font-weight:700;color:#1e293b;margin:0">ওজন নিয়ন্ত্রণ</p>
+          <p style="font-size:0.85rem;color:#6b7280;margin:0.2rem 0 0">স্বাভাবিক BMI বজায় রাখুন</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:start;gap:1rem;padding:1rem;background:rgba(255,255,255,0.7);border-radius:12px;transition:all 0.3s" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:1.5rem;flex-shrink:0">🥗</span>
+        <div>
+          <p style="font-weight:700;color:#1e293b;margin:0">সুস্থ খাদ্যাভ্যাস</p>
+          <p style="font-size:0.85rem;color:#6b7280;margin:0.2rem 0 0">Trans Fat ও অতিরিক্ত Saturated Fat কমান; শাকসবজি, ফল, ওটস, ডাল ও মাছ খান</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:start;gap:1rem;padding:1rem;background:rgba(255,255,255,0.7);border-radius:12px;grid-column:span 2" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+        <span style="font-size:1.5rem;flex-shrink:0">💊</span>
+        <div>
+          <p style="font-weight:700;color:#1e293b;margin:0">চিকিৎসকের পরামর্শ</p>
+          <p style="font-size:0.85rem;color:#6b7280;margin:0.2rem 0 0">প্রয়োজনে চিকিৎসকের পরামর্শ অনুযায়ী Statin বা অন্যান্য ওষুধ গ্রহণ করুন</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Final Verdict -->
+<div class="ldl-section" data-animate>
+  <div class="ldl-card-3d" style="text-align:center;padding:3rem 2rem;background:linear-gradient(145deg,#fefce8,#fef9c3);border-color:rgba(234,179,8,0.3)">
+    <span style="font-size:4rem;display:block;margin-bottom:1rem;animation:float3d 3s ease-in-out infinite">⚖️</span>
+    <h2 style="font-size:1.8rem;font-weight:800;color:#1e293b;margin-bottom:1rem">শেষ কথা</h2>
+    <p style="font-size:1.15rem;color:#374151;line-height:1.9;max-width:700px;margin:0 auto 1.5rem">
+      LDL কোনো <strong style="color:#dc2626">"ভিলেন"</strong> নয়। বরং এটি শরীরের সবচেয়ে গুরুত্বপূর্ণ পরিবহন ব্যবস্থাগুলোর একটি।
+    </p>
+    
+    <div style="background:rgba(255,255,255,0.8);border-radius:16px;padding:1.5rem;margin:1.5rem auto;max-width:600px">
+      <p style="font-size:1rem;color:#374151;line-height:1.8;margin:0">
+        সমস্যা ট্রাকে নয় — সমস্যা তখনই, যখন <strong style="color:#dc2626">রাস্তায় ট্রাক এত বেশি হয়ে যায় যে জ্যাম লেগে যায় এবং দুর্ঘটনা শুরু হয়।</strong>
+      </p>
+    </div>
+
+    <div style="display:inline-block;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:1rem 2.5rem;border-radius:16px;font-weight:700;font-size:1.1rem;margin-top:1rem;animation:glowBadge 2s ease-in-out infinite">
+      স্বাভাবিক মাত্রার LDL বাঁচিয়ে রাখে, অতিরিক্ত LDL ধমনী নষ্ট করে।<br>
+      LDL-কে সঠিক মাত্রায় রাখাই সুস্থ হৃদয়ের চাবিকাঠি। 🔑
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="ldl-section" data-animate>
+  <div class="cta-box">
+    <h3>এই লেখাটি কি আপনার কাছে উপযোগী ছিল?</h3>
+    <p>তাহলে আপনার বন্ধুদের সাথে শেয়ার করুন — অনেকেই ভুল বোঝে LDL-কে ভয় পায়!</p>
+    <a href="../index.html" class="cta-btn">🏠 হোমপেজে ফিরে যান</a>
+  </div>
+</div>
+
+<!-- Final Disclaimer -->
+<div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:1.5rem;margin:2rem 0;border-left:5px solid #f59e0b;text-align:center">
+  <p style="font-weight:700;color:#92400e;margin:0">📋 <strong>ডিসক্লেইমার:</strong> <span style="font-weight:400;color:#a16207">এই লেখাটি শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে লেখা। ব্যক্তিগত চিকিৎসার জন্য অবশ্যই একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</span></p>
+</div>
+</div>
+
+<script>
+(function(){
+  // Particle Generator
+  var pc=document.getElementById('ldlParticles');
+  if(pc){for(var i=0;i<40;i++){var p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(Math.random()*8+4)+'s';p.style.animationDelay=Math.random()*8+'s';p.style.width=p.style.height=(Math.random()*4+2)+'px';pc.appendChild(p)}}
+
+  // Scroll Progress
+  var sp=document.getElementById('ldlScrollProgress');
+  if(sp){window.addEventListener('scroll',function(){var h=document.documentElement;var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;sp.style.width=pct+'%'})}
+
+  // Scroll Reveal
+  var sections=document.querySelectorAll('.ldl-section[data-animate]');
+  var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+  sections.forEach(function(s){observer.observe(s)});
+
+  // 3D Tilt Effect on Cards
+  document.querySelectorAll('.ldl-card-3d').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var rect=card.getBoundingClientRect();
+      var x=e.clientX-rect.left;
+      var y=e.clientY-rect.top;
+      var cx=rect.width/2;
+      var cy=rect.height/2;
+      var rx=(y-cy)/cy*-5;
+      var ry=(x-cx)/cx*5;
+      card.style.transform='perspective(1000px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-5px)';
+    });
+    card.addEventListener('mouseleave',function(){
+      card.style.transform='perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+})();
+</script>
+</div>
   <div class="border-t border-gray-200 mt-12 pt-8">
     <a href="index.html" class="text-primary hover:text-primary-dark font-medium">&larr; Back to all posts</a>
   </div>
