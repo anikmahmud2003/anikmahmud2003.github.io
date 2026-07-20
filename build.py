@@ -209,7 +209,7 @@ def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc
         "@type": "ImageObject",
         "url": f"{url}/static/images/my-image.jpg",
         "contentUrl": f"{url}/static/images/my-image.jpg",
-        "name": "Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon",
+        "name": "Anik Mahmud - MBBS Student at SZMC, Bogura & Naogaon",
         "description": "Anik Mahmud, a top MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Also serving the Naogaon community.",
         "representativeOfPage": True,
         "thumbnailUrl": f"{url}/static/images/my-image.jpg",
@@ -239,6 +239,9 @@ def head(slug, depth=0, lang="en", title=None, desc=None, og_title=None, og_desc
     }, ensure_ascii=False)
 
     return f"""  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(t)}</title>
   <meta name="description" content="{esc(d)}" />
@@ -485,7 +488,7 @@ def build_site():
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Anik Mahmud</h1>
       <p class="text-xl md:text-2xl text-primary-light mb-2 font-medium" style="color:#14b8a6;">4th Year MBBS Student</p>
       <p class="text-lg text-gray-200 mb-4">Shaheed Ziaur Rahman Medical College, Bogura & Naogaon</p>
-      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Medical student passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZRMC), Bogura. Serving the Bogura and Naogaon communities with passion.</p>
+      <p class="text-base text-gray-300 mb-8 leading-relaxed max-w-2xl">Medical student passionate about medical science and technology. Building software to improve healthcare while studying at Shaheed Ziaur Rahman Medical College (SZMC), Bogura. Serving the Bogura and Naogaon communities with passion.</p>
       <div class="flex flex-wrap gap-4">
         <a href="about.html" class="inline-flex items-center px-6 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors">About Me</a>
         <a href="blog/index.html" class="inline-flex items-center px-6 py-3 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">Read My Blog</a>
@@ -501,7 +504,7 @@ def build_site():
     if apps: sections += gen_section("Apps & Projects", "Software applications I have built alongside my medical studies to improve healthcare delivery", apps[:3], card_app, "apps/index.html", bg=True, link_prefix="apps/")
 
     save(OUTPUT_DIR / "index.html", pagify("index", hero + sections,
-        title=f"Anik Mahmud - MBBS Student at SZRMC | Medical Blog & Healthcare Apps",
+        title=f"Anik Mahmud - MBBS Student at SZMC | Medical Blog & Healthcare Apps",
         desc="Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Recognized as one of the best medical students in Bangladesh, serving the Bogura and Naogaon communities. Medical blog, healthcare apps, and clinical insights."))
     print("  ✓ index.html")
 
@@ -543,14 +546,14 @@ def build_site():
     </div>
     <div class="md:col-span-2 prose max-w-none">
       <h2>Who Is Anik Mahmud?</h2>
-      <p>I am <strong>Anik Mahmud</strong>, a 4th-year MBBS student at <strong>Shaheed Ziaur Rahman Medical College (SZRMC), Bogura</strong>, Bangladesh. I am deeply passionate about medicine and technology, and I believe in the power of combining these two fields to create meaningful impact in healthcare. My goal is to become a skilled physician who leverages technology to improve patient care in Bangladesh.</p>
-      <h2>Medical Journey at SZRMC</h2>
-      <p>My journey in medicine began with a dream to serve humanity through healthcare. Currently in my 4th year of MBBS at Shaheed Ziaur Rahman Medical College, Bogura, I have developed a strong foundation in clinical sciences, patient care, and medical ethics. I am particularly interested in Internal Medicine and Cardiology. The rigorous training at SZRMC Hospital has given me invaluable hands-on clinical experience.</p>
+      <p>I am <strong>Anik Mahmud</strong>, a 4th-year MBBS student at <strong>Shaheed Ziaur Rahman Medical College (SZMC), Bogura</strong>, Bangladesh. I am deeply passionate about medicine and technology, and I believe in the power of combining these two fields to create meaningful impact in healthcare. My goal is to become a skilled physician who leverages technology to improve patient care in Bangladesh.</p>
+      <h2>Medical Journey at SZMC</h2>
+      <p>My journey in medicine began with a dream to serve humanity through healthcare. Currently in my 4th year of MBBS at Shaheed Ziaur Rahman Medical College, Bogura, I have developed a strong foundation in clinical sciences, patient care, and medical ethics. I am particularly interested in Internal Medicine and Cardiology. The rigorous training at SZMC Hospital has given me invaluable hands-on clinical experience.</p>
       <h2>Technology & Software Development</h2>
       <p>Alongside my medical studies, I am an enthusiastic software developer. I have built several applications using modern web technologies including Django, Flask, and React. I believe that technology can revolutionize healthcare delivery in Bangladesh. I have created patient management systems, medical tracking applications, and this very website to document my journey.</p>
       <h2>Current Activities</h2>
       <ul>
-        <li><strong>Medical Student</strong> at SZRMC, Bogura (4th Year MBBS)</li>
+        <li><strong>Medical Student</strong> at SZMC, Bogura (4th Year MBBS)</li>
         <li><strong>Software Developer</strong> building healthcare applications</li>
         <li><strong>Medical Blogger</strong> sharing knowledge through my medical blog</li>
         <li><strong>Researcher</strong> focusing on tropical diseases and clinical medicine in Bangladesh</li>
@@ -574,10 +577,10 @@ def build_site():
   </section>
 </div>"""
     bc_about = [{"name": "Home", "item": SITE["url"]}, {"name": "About Anik Mahmud", "item": f'{SITE["url"]}/about/'}]
-    about_title = "About Anik Mahmud - MBBS Student at SZRMC, Bogura & Naogaon, Bangladesh"
+    about_title = "About Anik Mahmud - MBBS Student at SZMC, Bogura & Naogaon, Bangladesh"
     about_desc = "Learn about Anik Mahmud, a 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Medical student, software developer, and healthcare app creator passionate about digital health in Bangladesh. Serving the Bogura and Naogaon communities."
     about_og_title = "About Anik Mahmud - Medical Student & App Developer | Bogura & Naogaon"
-    about_og_desc = "Learn about Anik Mahmud, MBBS student at SZRMC, Bogura, Bangladesh, and creator of healthcare apps."
+    about_og_desc = "Learn about Anik Mahmud, MBBS student at SZMC, Bogura, Bangladesh, and creator of healthcare apps."
     gen_clean_url("about", about_body,
         title=about_title, desc=about_desc,
         og_title=about_og_title, og_desc=about_og_desc, breadcrumbs=bc_about)
@@ -627,7 +630,7 @@ def build_site():
 </div>"""
     bc_contact = [{"name": "Home", "item": SITE["url"]}, {"name": "Contact Anik Mahmud", "item": f'{SITE["url"]}/contact/'}]
     gen_clean_url("contact", contact_body,
-        title=f"Contact Anik Mahmud - Medical Student SZRMC | Bogura & Naogaon Bangladesh",
+        title=f"Contact Anik Mahmud - Medical Student SZMC | Bogura & Naogaon Bangladesh",
         desc="Contact Anik Mahmud, a MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Reach out for collaboration on healthcare projects, medical apps, or any inquiries.",
         og_title="Contact Anik Mahmud",
         og_desc="Get in touch with Anik Mahmud for collaboration or inquiries.", breadcrumbs=bc_contact)
@@ -638,11 +641,11 @@ def build_site():
         """<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
   <h1 class="text-6xl font-bold text-secondary mb-4">404</h1>
   <p class="text-xl text-gray-600 mb-8">Page not found - Anik Mahmud</p>
-  <p class="text-gray-500 mb-8">Looking for Anik Mahmud? Visit the homepage to learn more about Anik Mahmud, MBBS student at SZRMC.</p>
+  <p class="text-gray-500 mb-8">Looking for Anik Mahmud? Visit the homepage to learn more about Anik Mahmud, MBBS student at SZMC.</p>
   <a href="index.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors">Go Home</a>
 </div>""",
-        title="404 Not Found - Anik Mahmud | MBBS Student at SZRMC, Bogura & Naogaon",
-        desc="Page not found. Visit Anik Mahmud, a MBBS student at SZRMC Bogura, to learn about healthcare apps and medical insights. Serving Bogura and Naogaon."))
+        title="404 Not Found - Anik Mahmud | MBBS Student at SZMC, Bogura & Naogaon",
+        desc="Page not found. Visit Anik Mahmud, a MBBS student at SZMC Bogura, to learn about healthcare apps and medical insights. Serving Bogura and Naogaon."))
     print("  ✓ 404.html")
 
     # ── BLOG ──
@@ -656,10 +659,10 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{blog_list}</div>
 </div>""", depth=1,
-        title=f"Medical Blog - Anik Mahmud | SZRMC Medical Student Bogura",
+        title=f"Medical Blog - Anik Mahmud | SZMC Medical Student Bogura",
         desc="Read the medical blog by Anik Mahmud, a MBBS student at Shaheed Ziaur Rahman Medical College, Bogura. Insights on healthcare technology, medical apps, and clinical experiences in Bangladesh.",
         og_title="Medical Blog by Anik Mahmud",
-        og_desc="Medical insights from Anik Mahmud, MBBS student at SZRMC, Bogura."))
+        og_desc="Medical insights from Anik Mahmud, MBBS student at SZMC, Bogura."))
     print(f"  ✓ blog/index.html")
 
     for b in blogs:
@@ -745,10 +748,10 @@ def build_site():
   </div>
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">{exp_list}</div>
 </div>""", depth=1,
-        title=f"Clinical Experiences - Anik Mahmud | MBBS Student at SZRMC",
+        title=f"Clinical Experiences - Anik Mahmud | MBBS Student at SZMC",
         desc="Clinical experiences of Anik Mahmud during MBBS at Shaheed Ziaur Rahman Medical College. Stories from hospital rotations and medical training in Bogura, Bangladesh.",
         og_title="Clinical Experiences - Anik Mahmud",
-        og_desc="Clinical experiences from an MBBS student at SZRMC."))
+        og_desc="Clinical experiences from an MBBS student at SZMC."))
     print(f"  ✓ experience/index.html")
 
     for e in experiences:
