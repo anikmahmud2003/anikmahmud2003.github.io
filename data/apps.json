@@ -1,5 +1,21 @@
 [
   {
+    "id": "instant-file-share",
+    "title": "Instant File Share - Live Link Sharing",
+    "slug": "instant-file-share",
+    "description": "Share any folder or file instantly through a live link. Recipients can preview or download files directly in their browser - no need to upload to WhatsApp or Telegram first.",
+    "content": "<h2>Instant File Share</h2><p>Instant File Share lets you share any folder or file directly through a live link. Just share the link and the other side can preview or download the files right from their browser.</p><h3>Features</h3><ul><li>Share any file or folder via a single live link</li><li>Preview and download files directly in the browser</li><li>No need to upload to WhatsApp or Telegram first</li><li>Share entire folders at once</li><li>Fast, simple and hassle-free file sharing</li></ul><p>Download: <a href=\"https://t.me/anikmahmud_szmc32/141\" target=\"_blank\" rel=\"noopener noreferrer\">Available on Telegram</a></p>",
+    "platform": "Android",
+    "techStack": "",
+    "appUrl": "",
+    "downloadUrl": "https://t.me/anikmahmud_szmc32/141",
+    "githubUrl": "",
+    "coverImage": "",
+    "published": true,
+    "createdAt": "2026-08-15T00:00:00.000Z",
+    "updatedAt": "2026-08-15T00:00:00.000Z"
+  },
+  {
     "id": "med-dx-rx-android",
     "title": "Med-Dx Rx - Android App",
     "slug": "med-dx-rx-android",
