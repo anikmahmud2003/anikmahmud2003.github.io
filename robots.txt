@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://anik-mahmud.online/sitemap.xml
+
+Sitemap: https://anikmahmud2003.github.io/sitemap.xml

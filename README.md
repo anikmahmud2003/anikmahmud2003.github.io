@@ -1,41 +1,23 @@
-# Anik Mahmud - Personal Website
+# Anik Mahmud (Anik SZMC)
 
-Fully static, SEO-optimized personal website for Anik Mahmud, 4th year MBBS student at Shaheed Ziaur Rahman Medical College, Bogura.
+Personal profile website of **Anik Mahmud** (also known as **Anik SZMC**), a 4th year MBBS student at **Shaheed Ziaur Rahman Medical College (SZMC), Bogura, Bangladesh**.
 
-## Structure
-```
-index.html              # Home page
-about.html              # About me
-contact.html            # Contact form
-404.html                # 404 error page
-blog/
-  index.html            # Blog listing
-  post-title.html       # Individual blog posts
-research/
-  index.html            # Research listing
-  post-title.html       # Individual research articles
-experience/
-  index.html            # Experience listing
-  post-title.html       # Individual experiences
-apps/
-  index.html            # Apps listing
-  post-title.html       # Individual app details
-static/
-  images/               # Image assets
-data/                   # JSON data source (for editing)
-build.py                # Regenerate HTML from JSON
-```
+## Live Profile
 
-## How to Add New Posts
+- GitHub Pages (official): https://anikmahmud2003.github.io/
+- Previous custom domain: https://anik-mahmud.online (redirects to the GitHub Pages URL)
 
-### Option 1: Directly edit HTML (no build needed)
-Just create a new `.html` file in the appropriate folder and link it from the listing page.
+## About this repository
 
-### Option 2: Edit JSON + run build
-Edit the relevant JSON file in `data/`, then run:
-```bash
-python -X utf8 build.py
-```
+This repository contains a single-page personal profile (`index.html`) with:
 
-## Deployment
-Push to GitHub `main` branch → automatically deploys to GitHub Pages.
+- Personal information
+- Education / degree
+- Skills and certificates
+- Experience
+- Contact details
+
+## SEO / Domain note
+
+The page is configured to treat `https://anikmahmud2003.github.io/` as the canonical URL.  
+If the old domain (`anik-mahmud.online`) is still active, it should redirect/forward to the GitHub Pages URL so visitors and search engines land on the same official profile.
