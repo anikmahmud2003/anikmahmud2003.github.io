@@ -143,6 +143,14 @@
     img { max-width: 100%; display: block; }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    ::selection { background: #99f6e4; color: #0f172a; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #eef7f6; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0f766e, #14b8a6);
+      border-radius: 10px;
+      border: 2px solid #eef7f6;
+    }
 
     body::before, body::after {
       content: '';
@@ -239,6 +247,8 @@
     }
     .nav-links a:hover { color: #0f766e; background: #f0f9f7; text-decoration: none; }
     .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: #0f766e; background: #f0f9f7; }
+    .nav-links a.active::after { transform: scaleX(1); }
 
     .lang-toggle {
       display: inline-flex;
@@ -325,7 +335,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: floatAvatar 6.5s ease-in-out infinite;
     }
+    @keyframes floatAvatar { 50% { transform: translateY(-7px); } }
     .avatar-wrap::before {
       content: '';
       position: absolute;
@@ -395,6 +407,31 @@
     @keyframes gradientMove { 50% { background-position: 100% center; } }
     .subtitle { margin: 0 0 14px; font-size: 1.05rem; color: #334155; font-weight: 500; }
     .subtitle strong { color: #0f172a; }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e6efec;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f766e;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, .08);
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, .55);
+      animation: pulseAmber 2s infinite;
+    }
+    @keyframes pulseAmber {
+      70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
     .summary { margin: 0; color: var(--muted); max-width: 720px; font-size: 15px; }
 
     .hero-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -429,6 +466,8 @@
 
     .stack { display: grid; gap: 22px; margin-top: 22px; }
     .card {
+      position: relative;
+      overflow: hidden;
       background: rgba(255, 255, 255, .92);
       border: 1px solid rgba(15, 118, 110, .10);
       border-radius: var(--radius);
@@ -436,6 +475,18 @@
       box-shadow: 0 10px 34px -22px rgba(15, 23, 42, .28);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0f766e, #14b8a6, #f59e0b);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none;
+    }
+    .card:hover::after { transform: scaleX(1); }
     .card:hover {
       transform: translateY(-3px);
       border-color: rgba(15, 118, 110, .22);
@@ -689,6 +740,16 @@
     .contact-value a:hover { color: var(--primary); }
 
     footer { margin-top: 26px; padding: 18px 0 8px; text-align: center; font-size: 13px; color: #6b7280; }
+    footer::before {
+      content: '';
+      display: block;
+      width: 76px;
+      height: 3px;
+      margin: 0 auto 16px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #0f766e, #14b8a6, #f59e0b);
+      opacity: .55;
+    }
 
     .to-top {
       position: fixed;
@@ -822,6 +883,10 @@
             <span class="eyebrow" data-i18n="hero.eyebrow">Personal Profile / Anik SZMC</span>
             <h1 data-i18n="hero.name">Anik Mahmud</h1>
             <p class="subtitle" data-i18n-html="hero.subtitle"><strong>4th Year MBBS Student</strong> at Shaheed Ziaur Rahman Medical College (SZMC), Bogura</p>
+            <div class="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Currently in 3rd Professional MBBS</span>
+            </div>
             <p class="summary" data-i18n="hero.summary">I am Anik Mahmud, also known as Anik SZMC, a medical student from Bangladesh. I am passionate about clinical learning, teaching, and building practical digital solutions that support healthcare and education.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="mailto:anikmahmud2003@gmail.com" data-i18n="hero.email">Email Me</a>
@@ -964,7 +1029,6 @@
                   <h3 class="tl-title" data-i18n="degree.pf.title">Final Professional MBBS</h3>
                   <span class="badge upcoming" data-i18n="status.upcoming">Upcoming</span>
                 </div>
-                <p class="tl-note" data-i18n="degree.pf.note">Upcoming — begins after the 3rd professional examinations.</p>
                 <div class="subject-grid">
                   <div class="subject">
                     <div class="subject-name" data-i18n="subject.medicine.name">Medicine</div>
@@ -1141,6 +1205,7 @@
         "hero.eyebrow": `Personal Profile / Anik SZMC`,
         "hero.name": `Anik Mahmud`,
         "hero.subtitle": `<strong>4th Year MBBS Student</strong> at Shaheed Ziaur Rahman Medical College (SZMC), Bogura`,
+        "hero.status": `Currently in 3rd Professional MBBS`,
         "hero.summary": `I am Anik Mahmud, also known as Anik SZMC, a medical student from Bangladesh. I am passionate about clinical learning, teaching, and building practical digital solutions that support healthcare and education.`,
         "hero.email": `Email Me`,
         "hero.telegram": `Telegram`,
@@ -1174,7 +1239,6 @@
         "degree.p3.title": `3rd Professional MBBS`,
         "degree.pf.title": `Final Professional MBBS`,
         "degree.p3.note": `Ongoing — results awaited. Subjects will be marked complete once passed.`,
-        "degree.pf.note": `Upcoming — begins after the 3rd professional examinations.`,
         "status.completed": `Completed`,
         "status.progress": `In Progress`,
         "status.upcoming": `Upcoming`,
@@ -1247,6 +1311,7 @@
         "hero.eyebrow": `ব্যক্তিগত প্রোফাইল / আনিক এসজেডএমসি`,
         "hero.name": `আনিক মাহমুদ`,
         "hero.subtitle": `<strong>৪র্থ বর্ষের এমবিবিএস শিক্ষার্থী</strong>, শহীদ জিয়াউর রহমান মেডিকেল কলেজ (এসজেডএমসি), বগুড়া`,
+        "hero.status": `বর্তমানে ৩য় প্রফেশনাল এমবিবিএস-এ`,
         "hero.summary": `আমি আনিক মাহমুদ, যিনি আনিক এসজেডএমসি নামেও পরিচিত। বাংলাদেশের একজন মেডিকেল শিক্ষার্থী। ক্লিনিক্যাল শিক্ষা, শিক্ষাদান এবং স্বাস্থ্যসেবা ও শিক্ষাকে সহায়তা করার মতো ব্যবহারিক ডিজিটাল সমাধান তৈরিতে আমি আগ্রহী।`,
         "hero.email": `ইমেইল করুন`,
         "hero.telegram": `টেলিগ্রাম`,
@@ -1280,7 +1345,6 @@
         "degree.p3.title": `৩য় প্রফেশনাল এমবিবিএস`,
         "degree.pf.title": `ফাইনাল প্রফেশনাল এমবিবিএস`,
         "degree.p3.note": `চলমান — ফলাফলের অপেক্ষায়। পাস হলে বিষয়গুলো সম্পন্ন হিসেবে চিহ্নিত হবে।`,
-        "degree.pf.note": `আসন্ন — ৩য় প্রফেশনাল পরীক্ষার পর শুরু হবে।`,
         "status.completed": `সম্পন্ন`,
         "status.progress": `চলমান`,
         "status.upcoming": `আসন্ন`,
@@ -1434,6 +1498,21 @@
         toTop.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      }
+
+      var spySections = document.querySelectorAll('main section[id]');
+      var spyLinks = navLinks ? navLinks.querySelectorAll('a[href^="#"]') : [];
+      if (spySections.length && spyLinks.length && 'IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { return; }
+            var id = '#' + entry.target.id;
+            spyLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        spySections.forEach(function (section) { spy.observe(section); });
       }
 
       var reveals = document.querySelectorAll('.reveal');
