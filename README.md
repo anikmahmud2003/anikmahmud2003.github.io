@@ -12,10 +12,13 @@ Personal profile website of **Anik Mahmud** (also known as **Anik SZMC**), a 4th
 This repository contains a single-page personal profile (`index.html`) with:
 
 - Personal information
-- Education / degree
+- Academic timeline (PSC, JSC, SSC, HSC, MBBS admission, and professional exams)
+- Subject details for each MBBS professional exam
 - Skills and certificates
 - Experience
 - Contact details
+- English / বাংলা language switcher
+- Animated, responsive UI with a hamburger section menu
 
 ## SEO / Domain note
 
